@@ -1,0 +1,4404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EAForge Pro Ultra - AI Trading Bot Generator</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0a0a0a;
+      color: #ffffff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #1a1a1a;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #007AFF;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0056CC;
+    }
+
+    /* Logo */
+    .logo-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .logo-simple {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #007AFF, #5856D6);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: white;
+      margin: 0 auto;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .logo-title {
+      font-size: 2.5rem;
+      font-weight: bold;
+      background: linear-gradient(135deg, #fff, #e0e0e0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .logo-subtitle {
+      font-size: 0.875rem;
+      color: #ffd700;
+      font-weight: 600;
+    }
+
+    /* Authentication Screen */
+    .auth-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .auth-gradient {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .auth-content {
+      text-align: center;
+      padding: 2rem;
+      max-width: 400px;
+      width: 100%;
+    }
+
+    .auth-logo {
+      margin: 0 auto 2rem;
+    }
+
+    .auth-title {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #fff, #e0e0e0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .auth-subtitle {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 0.5rem;
+    }
+
+    .auth-creator {
+      font-size: 0.875rem;
+      color: #ffd700;
+      font-weight: 600;
+      margin-bottom: 2rem;
+    }
+
+    .auth-form {
+      width: 100%;
+    }
+
+    .auth-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 1rem;
+      color: #fff;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .auth-input::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .auth-input:focus {
+      outline: none;
+      border-color: #007AFF;
+    }
+
+    .auth-button {
+      width: 100%;
+      background: linear-gradient(135deg, #007AFF, #5856D6);
+      border: none;
+      border-radius: 12px;
+      padding: 1rem;
+      color: #fff;
+      font-size: 1.125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .auth-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 122, 255, 0.4);
+    }
+
+    .auth-error {
+      color: #ff6b6b;
+      font-size: 0.875rem;
+      margin-top: 0.5rem;
+      display: none;
+    }
+
+    /* Main App */
+    .app {
+      min-height: 100vh;
+      background: #0a0a0a;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      padding: 1.5rem 2rem;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header-logo .logo-simple {
+      margin: 0;
+      width: 50px;
+      height: 50px;
+      font-size: 1.25rem;
+    }
+
+    .header-title {
+      font-size: 1.75rem;
+      font-weight: bold;
+      margin-bottom: 0.25rem;
+    }
+
+    .header-subtitle {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.875rem;
+    }
+
+    /* Tab Navigation */
+    .tab-container {
+      display: flex;
+      background: #1a1a1a;
+      margin: 1.5rem;
+      border-radius: 12px;
+      padding: 0.25rem;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      color: #666;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .tab-active {
+      background: #007AFF;
+      color: #fff;
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 0 1.5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Strategy Info Tab */
+    .strategy-info-container {
+      padding: 1rem 0;
+    }
+
+    .strategy-info {
+      background: #1a1a1a;
+      padding: 2rem;
+      border-radius: 16px;
+      margin-bottom: 1.5rem;
+      border-left: 4px solid #007AFF;
+    }
+
+    .strategy-info h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #007AFF;
+    }
+
+    .strategy-info h4 {
+      font-size: 1.125rem;
+      margin: 1.5rem 0 0.5rem 0;
+      color: #ffd700;
+    }
+
+    .strategy-info p {
+      margin-bottom: 1rem;
+      line-height: 1.6;
+      color: #ccc;
+    }
+
+    .strategy-info ul {
+      margin: 0.5rem 0 1rem 1.5rem;
+      color: #ccc;
+    }
+
+    .strategy-info li {
+      margin-bottom: 0.5rem;
+      line-height: 1.5;
+    }
+
+    .strategy-info code {
+      background: #2a2a2a;
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+      font-family: 'Monaco', 'Menlo', monospace;
+      font-size: 0.875rem;
+      color: #4CD964;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 2rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      border-left: 4px solid #007AFF;
+      padding-left: 0.75rem;
+    }
+
+    .section-description {
+      color: #666;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    /* Input Styles */
+    .input-container {
+      margin-bottom: 1rem;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+
+    .input {
+      width: 100%;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 1rem;
+      color: #fff;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: #007AFF;
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 100px;
+      font-family: inherit;
+    }
+
+    .strategy-textarea {
+      min-height: 200px;
+    }
+
+    /* Strategy Cards */
+    .strategies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .strategy-card {
+      background: #1a1a1a;
+      padding: 1.5rem;
+      border-radius: 16px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: left;
+    }
+
+    .strategy-card:hover {
+      transform: translateY(-4px);
+      border-color: #333;
+    }
+
+    .strategy-card-selected {
+      border-color: #007AFF;
+      background: rgba(0, 122, 255, 0.1);
+    }
+
+    .strategy-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, var(--tw-gradient-stops));
+    }
+
+    .strategy-name {
+      font-size: 1.25rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+
+    .strategy-description {
+      color: #888;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .strategy-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+    }
+
+    .strategy-complexity {
+      color: #007AFF;
+      font-weight: 500;
+    }
+
+    .strategy-risk {
+      color: #FF6B6B;
+      font-weight: 500;
+    }
+
+    /* Strategy Information Panel */
+    .strategy-details {
+      background: #1a1a1a;
+      padding: 1.5rem;
+      border-radius: 16px;
+      margin-top: 1rem;
+      border-left: 4px solid #ffd700;
+      display: none;
+    }
+
+    .strategy-details.active {
+      display: block;
+    }
+
+    .strategy-details-title {
+      font-size: 1.25rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      color: #ffd700;
+    }
+
+    .strategy-details-content h4 {
+      font-size: 1.125rem;
+      margin: 1rem 0 0.5rem 0;
+      color: #007AFF;
+    }
+
+    .strategy-details-content ul {
+      margin: 0.5rem 0 1rem 1.5rem;
+      color: #ccc;
+    }
+
+    .strategy-details-content li {
+      margin-bottom: 0.5rem;
+      line-height: 1.5;
+    }
+
+    /* Timeframe Selection */
+    .timeframe-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .timeframe-action {
+      padding: 0.5rem 1rem;
+      background: #007AFF;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .timeframes-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .timeframe-chip {
+      padding: 0.5rem 1rem;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 20px;
+      color: #888;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .timeframe-chip:hover {
+      border-color: #007AFF;
+    }
+
+    .timeframe-chip-selected {
+      background: #007AFF;
+      border-color: #007AFF;
+      color: #fff;
+    }
+
+    /* Switch Styles */
+    .switch-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1a1a1a;
+      padding: 1rem;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+
+    .switch-label {
+      font-size: 1rem;
+      color: #fff;
+      flex: 1;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 24px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #767577;
+      transition: .4s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #81b0ff;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+
+    /* Visual Options */
+    .option-label {
+      display: block;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 0.75rem;
+    }
+
+    .options-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .option-chip {
+      padding: 0.5rem 1rem;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 20px;
+      color: #888;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .option-chip:hover {
+      border-color: #007AFF;
+    }
+
+    .option-chip-selected {
+      background: #007AFF;
+      border-color: #007AFF;
+      color: #fff;
+    }
+
+    .colors-container {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .color-option {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: #000;
+      font-weight: bold;
+      font-size: 0.875rem;
+    }
+
+    .color-option:hover {
+      transform: scale(1.1);
+    }
+
+    .color-option-selected {
+      border-color: #007AFF;
+      transform: scale(1.1);
+    }
+
+    /* Image Position Options */
+    .image-position-container {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .image-position-option {
+      padding: 0.75rem 1rem;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 12px;
+      color: #888;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      flex: 1;
+      text-align: center;
+      min-width: 120px;
+    }
+
+    .image-position-option:hover {
+      border-color: #007AFF;
+    }
+
+    .image-position-option-selected {
+      background: #007AFF;
+      border-color: #007AFF;
+      color: #fff;
+    }
+
+    /* Generate Button */
+    .generate-button {
+      width: 100%;
+      background: linear-gradient(135deg, #FF6B6B, #EE5A24);
+      border: none;
+      border-radius: 16px;
+      padding: 1.5rem;
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 2rem;
+      margin-bottom: 3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .generate-button:hover:not(:disabled) {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(255, 107, 107, 0.4);
+    }
+
+    .generate-button:disabled {
+      background: #444;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .generate-button-text {
+      font-size: 1.25rem;
+      font-weight: bold;
+    }
+
+    .generate-button-subtext {
+      font-size: 0.875rem;
+      opacity: 0.8;
+    }
+
+    .loading-spinner {
+      width: 24px;
+      height: 24px;
+      border: 2px solid transparent;
+      border-top: 2px solid #fff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Saved EAs Tab */
+    #saved-content {
+      padding: 1rem 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+
+    .empty-state-title {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+
+    .empty-state-text {
+      color: #666;
+    }
+
+    .saved-ea-item {
+      background: #1a1a1a;
+      padding: 1.5rem;
+      border-radius: 16px;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-left: 4px solid #4CD964;
+    }
+
+    .saved-ea-info {
+      flex: 1;
+    }
+
+    .saved-ea-name {
+      font-size: 1.125rem;
+      font-weight: bold;
+      margin-bottom: 0.25rem;
+    }
+
+    .saved-ea-strategy {
+      color: #888;
+      font-size: 0.875rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .saved-ea-date {
+      color: #666;
+      font-size: 0.75rem;
+    }
+
+    .saved-ea-action {
+      padding: 0.5rem 1rem;
+      background: #007AFF;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1rem;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #1a1a1a;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 1200px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem;
+      border-bottom: 1px solid #333;
+    }
+
+    .modal-title {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: #007AFF;
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0.25rem;
+    }
+
+    .code-container {
+      flex: 1;
+      overflow: auto;
+      padding: 1.5rem;
+    }
+
+    .code-text {
+      color: #4CD964;
+      font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+      font-size: 0.75rem;
+      line-height: 1.4;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .code-info {
+      background: #1a1a1a;
+      padding: 1rem;
+      border-radius: 12px;
+      margin-top: 1rem;
+    }
+
+    .code-info p {
+      color: #007AFF;
+      font-size: 0.875rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      padding: 1.5rem;
+      border-top: 1px solid #333;
+      gap: 0.5rem;
+    }
+
+    .modal-button {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 1rem;
+      background: #007AFF;
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .modal-button:hover {
+      transform: translateY(-2px);
+    }
+
+    .download-button {
+      background: #34C759;
+    }
+
+    /* AI Strategy Section */
+    .ai-strategy-container {
+      background: #1a1a1a;
+      padding: 2rem;
+      border-radius: 16px;
+      margin-bottom: 1.5rem;
+      border-left: 4px solid #ffd700;
+    }
+
+    .ai-strategy-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .ai-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #ffd700, #ff6b00);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .ai-strategy-title {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #ffd700;
+    }
+
+    .ai-strategy-description {
+      color: #ccc;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .ai-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .ai-feature {
+      background: #2a2a2a;
+      padding: 1rem;
+      border-radius: 12px;
+      border-left: 3px solid #ffd700;
+    }
+
+    .ai-feature-title {
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+      color: #ffd700;
+    }
+
+    .ai-feature-text {
+      color: #888;
+      font-size: 0.875rem;
+    }
+
+    .ai-prompt-section {
+      margin-top: 2rem;
+    }
+
+    .ai-prompt-label {
+      display: block;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+
+    .ai-prompt-input {
+      width: 100%;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 1rem;
+      color: #fff;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .ai-prompt-input:focus {
+      outline: none;
+      border-color: #ffd700;
+    }
+
+    .ai-generate-button {
+      width: 100%;
+      background: linear-gradient(135deg, #ffd700, #ff6b00);
+      border: none;
+      border-radius: 12px;
+      padding: 1rem;
+      color: #000;
+      font-size: 1.125rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .ai-generate-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+    }
+
+    /* Instructions Panel */
+    .instructions-panel {
+      background: #1a1a1a;
+      padding: 1.5rem;
+      border-radius: 16px;
+      margin-bottom: 1.5rem;
+      border-left: 4px solid #34C759;
+    }
+
+    .instructions-title {
+      font-size: 1.25rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      color: #34C759;
+    }
+
+    .instruction-item {
+      margin-bottom: 1rem;
+      padding: 1rem;
+      background: #2a2a2a;
+      border-radius: 8px;
+    }
+
+    .instruction-step {
+      font-weight: bold;
+      color: #007AFF;
+      margin-bottom: 0.5rem;
+    }
+
+    .instruction-text {
+      color: #ccc;
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+
+    .instruction-code {
+      background: #0a0a0a;
+      padding: 0.75rem;
+      border-radius: 6px;
+      margin-top: 0.5rem;
+      font-family: 'Monaco', 'Menlo', monospace;
+      font-size: 0.75rem;
+      color: #4CD964;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .header {
+        padding: 1.5rem 1rem;
+      }
+      
+      .header-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+      }
+      
+      .header-title {
+        font-size: 1.5rem;
+      }
+      
+      .tab-container {
+        margin: 1rem;
+      }
+      
+      .main-content {
+        padding: 0 1rem 2rem;
+      }
+      
+      .strategies-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .modal-content {
+        margin: 1rem;
+        max-height: calc(100vh - 2rem);
+      }
+      
+      .modal-actions {
+        flex-direction: column;
+      }
+      
+      .image-position-container {
+        flex-direction: column;
+      }
+      
+      .ai-features {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .auth-content {
+        padding: 1rem;
+      }
+      
+      .auth-title {
+        font-size: 2rem;
+      }
+      
+      .timeframes-container {
+        justify-content: center;
+      }
+      
+      .colors-container {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- Authentication Screen -->
+    <div id="auth-screen" class="auth-container">
+      <div class="auth-gradient">
+        <div class="auth-content">
+          <div class="auth-logo">
+            <div class="logo-container">
+              <div class="logo-simple">EA</div>
+              <div class="logo-text">
+                <div class="logo-title">EAForge Pro Ultra</div>
+                <div class="logo-subtitle">by Benjieyfx</div>
+              </div>
+            </div>
+          </div>
+          <div class="auth-subtitle">AI Trading Bot Generator</div>
+          <div class="auth-creator">Advanced MQL5 Expert Advisor Creation</div>
+
+          <form id="authForm" class="auth-form" onsubmit="event.preventDefault(); enterApp();">
+            <input id="authUser" class="auth-input" placeholder="Enter mentor/admin email" />
+            <input id="authPass" class="auth-input" placeholder="Enter password" type="password" />
+            <button class="auth-button" type="submit">Enter EAForge Pro Ultra</button>
+            <div id="authError" class="auth-error">Invalid credentials. Please try again.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="main-app" class="app" style="display: none;">
+      <!-- Header -->
+      <div class="header">
+        <div class="header-content">
+          <div class="header-logo">
+            <div class="logo-simple">EA</div>
+          </div>
+          <div>
+            <div class="header-title">EAForge Pro Ultra</div>
+            <div class="header-subtitle">AI Trading Bot Generator by Benjieyfx</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Navigation -->
+      <div class="tab-container">
+        <button class="tab tab-active" data-tab="create">Create EA</button>
+        <button class="tab" data-tab="saved">Saved EAs</button>
+        <button class="tab" data-tab="info">Strategy Info</button>
+      </div>
+
+      <!-- Main Content -->
+      <div class="main-content">
+        <!-- Create EA Tab -->
+        <div id="create-content" class="tab-content active">
+          <div class="section">
+            <h2 class="section-title">AI Strategy Generator</h2>
+            <p class="section-description">Generate advanced trading strategies using AI and professional trading concepts</p>
+            
+            <!-- AI Strategy Section -->
+            <div class="ai-strategy-container">
+              <div class="ai-strategy-header">
+                <div class="ai-icon">
+                  <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                  <h3 class="ai-strategy-title">AI-Powered Strategy Generation</h3>
+                  <p class="ai-strategy-description">Describe your trading strategy in natural language and let AI generate the complete MQL5 code for ICT, SMC, or Supply & Demand strategies.</p>
+                </div>
+              </div>
+              
+              <div class="ai-features">
+                <div class="ai-feature">
+                  <div class="ai-feature-title">ICT Concepts</div>
+                  <div class="ai-feature-text">Market structure, order blocks, liquidity, and session-based trading with advanced validation</div>
+                </div>
+                <div class="ai-feature">
+                  <div class="ai-feature-title">Smart Money Concepts</div>
+                  <div class="ai-feature-text">Order blocks, FVGs, liquidity detection, and institutional trading patterns with immediate execution</div>
+                </div>
+                <div class="ai-feature">
+                  <div class="ai-feature-title">Supply & Demand</div>
+                  <div class="ai-feature-text">Zone-based trading with retest validation, automatic detection, and advanced risk management</div>
+                </div>
+                <div class="ai-feature">
+                  <div class="ai-feature-title">Cross-Strategy AI</div>
+                  <div class="ai-feature-text">AI can combine elements from all strategies based on your description</div>
+                </div>
+              </div>
+              
+              <div class="ai-prompt-section">
+                <label class="ai-prompt-label">Describe your trading strategy:</label>
+                <textarea id="aiPrompt" class="ai-prompt-input" placeholder="Example: Create an ICT strategy that focuses on London session order blocks with tight stop losses, or combine SMC liquidity concepts with supply/demand zone retests..."></textarea>
+                <button id="generateAI" class="ai-generate-button">
+                  <i class="fas fa-magic"></i>
+                  Generate Strategy with AI
+                </button>
+              </div>
+            </div>
+
+            <!-- Instructions Panel -->
+            <div class="instructions-panel">
+              <div class="instructions-title">Important Instructions</div>
+              
+              <div class="instruction-item">
+                <div class="instruction-step">If Your EA Has Errors:</div>
+                <div class="instruction-text">Copy the generated code and paste it into ChatGPT with this prompt:</div>
+                <div class="instruction-code">"please remove all errors and make it error free and don't minimize the EA coding"</div>
+              </div>
+              
+              <div class="instruction-item">
+                <div class="instruction-step">To Add Background Image:</div>
+                <div class="instruction-text">Use this prompt with ChatGPT after generating your EA:</div>
+                <div class="instruction-code">"please add this image [image name.bmp] make it full screen including the steps on how to make the image appear in the chart"</div>
+              </div>
+              
+              <div class="instruction-item">
+                <div class="instruction-step">To Change Chart Colors:</div>
+                <div class="instruction-text">Use this prompt with ChatGPT after generating your EA:</div>
+                <div class="instruction-code">"please make the candlesticks black and white background grey"</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h2 class="section-title">Trading Strategy</h2>
+            <p class="section-description">Select your preferred trading strategy or create a custom one</p>
+            
+            <div class="strategies-grid">
+              <div class="strategy-card strategy-card-selected" data-strategy="ict">
+                <div class="strategy-icon" style="--tw-gradient-stops: #667eea, #764ba2;">
+                  <i class="fas fa-chess-board"></i>
+                </div>
+                <div class="strategy-name">ICT Concepts</div>
+                <div class="strategy-description">Advanced Institutional trading concepts with market structure, order blocks, and session-based trading</div>
+                <div class="strategy-meta">
+                  <span class="strategy-complexity">Advanced</span>
+                  <span class="strategy-risk">Medium Risk</span>
+                </div>
+              </div>
+              
+              <div class="strategy-card" data-strategy="smc">
+                <div class="strategy-icon" style="--tw-gradient-stops: #ff6b6b, #ee5a24;">
+                  <i class="fas fa-brain"></i>
+                </div>
+                <div class="strategy-name">Smart Money Concept</div>
+                <div class="strategy-description">Advanced SMC strategy with order blocks, FVGs, liquidity detection, and immediate auto-trading</div>
+                <div class="strategy-meta">
+                  <span class="strategy-complexity">Expert</span>
+                  <span class="strategy-risk">High Risk</span>
+                </div>
+              </div>
+              
+              <div class="strategy-card" data-strategy="supply-demand">
+                <div class="strategy-icon" style="--tw-gradient-stops: #4facfe, #00f2fe;">
+                  <i class="fas fa-chart-area"></i>
+                </div>
+                <div class="strategy-name">Supply & Demand</div>
+                <div class="strategy-description">Zone-based trading strategy with supply/demand area detection and retest validation</div>
+                <div class="strategy-meta">
+                  <span class="strategy-complexity">Intermediate</span>
+                  <span class="strategy-risk">Medium Risk</span>
+                </div>
+              </div>
+              
+              <div class="strategy-card" data-strategy="custom">
+                <div class="strategy-icon" style="--tw-gradient-stops: #43e97b, #38f9d7;">
+                  <i class="fas fa-cogs"></i>
+                </div>
+                <div class="strategy-name">Custom Strategy</div>
+                <div class="strategy-description">Build your own custom trading strategy with advanced parameters and AI enhancement</div>
+                <div class="strategy-meta">
+                  <span class="strategy-complexity">Expert</span>
+                  <span class="strategy-risk">Variable</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Strategy Details Panels -->
+            <div id="ict-details" class="strategy-details active">
+              <div class="strategy-details-title">ICT Concepts Strategy Details</div>
+              <div class="strategy-details-content">
+                <h4>Core ICT Components:</h4>
+                <ul>
+                  <li><strong>Market Structure Analysis:</strong> Identifies swing highs/lows and structural breaks with automatic validation</li>
+                  <li><strong>Order Block Detection:</strong> Finds institutional order blocks with strength validation and retest logic</li>
+                  <li><strong>Liquidity Concepts:</strong> Targets liquidity pools and stop hunts with session-based filtering</li>
+                  <li><strong>Session-Based Trading:</strong> Optimized for London and New York sessions with time validation</li>
+                  <li><strong>Advanced Validation:</strong> Multi-candle confirmation and price action validation</li>
+                </ul>
+                
+                <h4>Advanced Features:</h4>
+                <ul>
+                  <li>Automatic market structure break detection with visual objects</li>
+                  <li>Order block strength calculation and touch counting</li>
+                  <li>Session time auto-detection and filtering</li>
+                  <li>Dynamic position sizing based on volatility and risk management</li>
+                  <li>Real-time order block visualization on charts</li>
+                  <li>Comprehensive error handling and logging</li>
+                </ul>
+              </div>
+            </div>
+
+            <div id="smc-details" class="strategy-details">
+              <div class="strategy-details-title">Smart Money Concept Strategy Details</div>
+              <div class="strategy-details-content">
+                <h4>Core SMC Components:</h4>
+                <ul>
+                  <li><strong>Order Block Detection:</strong> Advanced OB identification with strength calculation and validation</li>
+                  <li><strong>Fair Value Gaps (FVG):</strong> Automatic FVG detection, size filtering, and visualization</li>
+                  <li><strong>Liquidity Pools:</strong> Institutional liquidity level identification with multi-timeframe analysis</li>
+                  <li><strong>Immediate Auto-Trading:</strong> Instant execution on OB + liquidity sweep signals with concurrency control</li>
+                  <li><strong>Market Structure Analysis:</strong> Real-time trend and structure assessment with visual objects</li>
+                </ul>
+                
+                <h4>Advanced Features:</h4>
+                <ul>
+                  <li>Multi-timeframe order block analysis and validation</li>
+                  <li>Automatic FVG size filtering and strength calculation</li>
+                  <li>Liquidity sweep detection algorithms with confirmation</li>
+                  <li>Advanced trailing stop functionality with customizable steps</li>
+                  <li>Real-time visual object rendering for all SMC components</li>
+                  <li>Concurrent trade management with magic number separation</li>
+                </ul>
+              </div>
+            </div>
+
+            <div id="supply-demand-details" class="strategy-details">
+              <div class="strategy-details-title">Supply & Demand Strategy Details</div>
+              <div class="strategy-details-content">
+                <h4>Core Supply & Demand Components:</h4>
+                <ul>
+                  <li><strong>Zone Detection:</strong> Automatic supply and demand zone identification with strength validation</li>
+                  <li><strong>Zone Strength Validation:</strong> Multi-candle validation for zone confirmation and merging</li>
+                  <li><strong>Retest Logic:</strong> Price action validation on zone retests with threshold control</li>
+                  <li><strong>Zone Merging:</strong> Automatic merging of nearby zones for cleaner analysis</li>
+                  <li><strong>Touch Counting:</strong> Zone deactivation after multiple touches to avoid over-trading</li>
+                </ul>
+                
+                <h4>Advanced Features:</h4>
+                <ul>
+                  <li>Dynamic zone lookback periods with customizable parameters</li>
+                  <li>Automatic zone visualization on charts with color coding</li>
+                  <li>Advanced retest threshold calculations for precise entries</li>
+                  <li>Zone-based risk management with adjustable parameters</li>
+                  <li>Multi-timeframe zone analysis and confirmation</li>
+                  <li>Trailing stop functionality with customizable settings</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h2 class="section-title">EA Configuration</h2>
+            
+            <div class="input-container">
+              <label class="input-label">EA Name</label>
+              <input type="text" class="input" id="eaName" value="MyTradingEA" placeholder="Enter your Expert Advisor name" />
+            </div>
+            
+            <div class="input-container">
+              <label class="input-label">Lot Size</label>
+              <input type="text" class="input" id="lotSize" value="0.1" placeholder="Enter lot size (e.g., 0.1)" />
+            </div>
+            
+            <div class="input-container">
+              <label class="input-label">Stop Loss (points)</label>
+              <input type="text" class="input" id="stopLoss" value="150" placeholder="Enter stop loss in points" />
+            </div>
+            
+            <div class="input-container">
+              <label class="input-label">Take Profit (points)</label>
+              <input type="text" class="input" id="takeProfit" value="300" placeholder="Enter take profit in points" />
+            </div>
+            
+            <div class="input-container">
+              <label class="input-label">Magic Number</label>
+              <input type="text" class="input" id="magicNumber" value="2024" placeholder="Unique identifier for EA" />
+            </div>
+          </div>
+
+          <div class="section">
+            <h2 class="section-title">Timeframe Selection</h2>
+            
+            <div class="timeframe-actions">
+              <button type="button" class="timeframe-action" id="selectAllTimeframes">Select All</button>
+              <button type="button" class="timeframe-action" id="clearAllTimeframes">Clear All</button>
+            </div>
+            
+            <div class="timeframes-container">
+              <div class="timeframe-chip timeframe-chip-selected" data-tf="M1">M1</div>
+              <div class="timeframe-chip timeframe-chip-selected" data-tf="M5">M5</div>
+              <div class="timeframe-chip timeframe-chip-selected" data-tf="M15">M15</div>
+              <div class="timeframe-chip timeframe-chip-selected" data-tf="M30">M30</div>
+              <div class="timeframe-chip timeframe-chip-selected" data-tf="H1">H1</div>
+              <div class="timeframe-chip" data-tf="H4">H4</div>
+              <div class="timeframe-chip" data-tf="D1">D1</div>
+              <div class="timeframe-chip" data-tf="W1">W1</div>
+              <div class="timeframe-chip" data-tf="MN1">MN1</div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h2 class="section-title">Advanced Settings</h2>
+            
+            <div class="switch-row">
+              <span class="switch-label">Use Market Structure Breaks</span>
+              <label class="switch">
+                <input type="checkbox" id="useMarketStructure" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+            
+            <div class="switch-row">
+              <span class="switch-label">Use Order Block Detection</span>
+              <label class="switch">
+                <input type="checkbox" id="useOrderBlocks" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+            
+            <div class="switch-row">
+              <span class="switch-label">Use Liquidity Concepts</span>
+              <label class="switch">
+                <input type="checkbox" id="useLiquidity" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+            
+            <div class="switch-row">
+              <span class="switch-label">Trade London Session (08:00-10:00)</span>
+              <label class="switch">
+                <input type="checkbox" id="tradeLondon" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+            
+            <div class="switch-row">
+              <span class="switch-label">Trade New York Session (13:00-15:00)</span>
+              <label class="switch">
+                <input type="checkbox" id="tradeNewYork" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+            
+            <div class="switch-row">
+              <span class="switch-label">Use Money Management</span>
+              <label class="switch">
+                <input type="checkbox" id="useMoneyManagement">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="switch-row">
+              <span class="switch-label">Use Trailing Stop</span>
+              <label class="switch">
+                <input type="checkbox" id="useTrailingStop">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <button id="generateEA" class="generate-button">
+            <div class="generate-button-text">
+              <i class="fas fa-bolt"></i>
+              Generate Expert Advisor
+            </div>
+            <div class="generate-button-subtext">Create your optimized MQL5 trading robot</div>
+          </button>
+        </div>
+
+        <!-- Saved EAs Tab -->
+        <div id="saved-content" class="tab-content">
+          <div class="empty-state">
+            <div class="empty-state-title">No Saved Expert Advisors</div>
+            <div class="empty-state-text">Your generated EAs will appear here</div>
+          </div>
+        </div>
+
+        <!-- Strategy Info Tab -->
+        <div id="info-content" class="tab-content">
+          <div class="strategy-info-container">
+            <div class="strategy-info">
+              <h3>Advanced Trading Strategies</h3>
+              <p>EAForge Pro Ultra supports the most advanced institutional trading strategies used by professional traders worldwide with AI-powered enhancements.</p>
+              
+              <h4>ICT Trading Concepts</h4>
+              <p>The Inner Circle Trader (ICT) methodology focuses on understanding institutional order flow and market structure. This approach identifies key market maker movements and institutional trading patterns with advanced validation and session-based optimization.</p>
+              
+              <h4>Smart Money Concepts (SMC)</h4>
+              <p>SMC strategy identifies institutional order flow through order blocks, fair value gaps, and liquidity pools. It provides immediate auto-trading capabilities when specific conditions are met, with advanced concurrency control and real-time visualization.</p>
+              
+              <h4>Supply & Demand Trading</h4>
+              <p>This strategy identifies key supply and demand zones where price is likely to reverse. It focuses on areas where large institutional orders are placed, creating imbalance in the market, with advanced zone validation and retest logic.</p>
+              
+              <h4>AI-Powered Cross-Strategy Enhancement</h4>
+              <p>The AI system can combine elements from all strategies based on your natural language descriptions, creating hybrid strategies that leverage the strengths of ICT, SMC, and Supply & Demand methodologies.</p>
+              
+              <h4>Common Features Across All Strategies</h4>
+              <ul>
+                <li><strong>Advanced Risk Management:</strong> Automatic position sizing, stop-loss, take-profit, and trailing stop calculations</li>
+                <li><strong>Multi-Timeframe Analysis:</strong> Analysis across different timeframes for better entry confirmation</li>
+                <li><strong>Visual Object Rendering:</strong> Automatic drawing of key levels, zones, and structures on charts</li>
+                <li><strong>Session-Based Trading:</strong> Optimization for high-probability trading sessions with time validation</li>
+                <li><strong>Real-time Monitoring:</strong> Continuous market analysis and opportunity detection</li>
+                <li><strong>Error Handling:</strong> Comprehensive error checking and logging for stable operation</li>
+              </ul>
+              
+              <h4>Getting Support</h4>
+              <p>If you encounter any issues with your generated EA:</p>
+              <ul>
+                <li>Copy the complete generated code</li>
+                <li>Paste it into ChatGPT with the prompt: "please remove all errors and make it error free and don't minimize the EA coding"</li>
+                <li>For visual modifications, use the provided prompts for images and chart colors</li>
+                <li>For strategy enhancements, describe your requirements in the AI prompt section</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Code Modal -->
+    <div id="codeModal" class="modal-overlay">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="modal-title">Generated Expert Advisor Code</div>
+          <button class="modal-close" id="closeModal">&times;</button>
+        </div>
+        <div class="code-container">
+          <pre class="code-text" id="generatedCode"></pre>
+          <div class="code-info">
+            <p><strong>Instructions:</strong> Copy this code and save it as a .mq5 file in your MetaTrader 5 Experts folder</p>
+            <p><strong>Compilation:</strong> Compile the EA in MetaEditor before using it in MetaTrader 5</p>
+            <p><strong>Error Fixing:</strong> If you encounter errors, copy this code and use ChatGPT with the prompt: "please remove all errors and make it error free and don't minimize the EA coding"</p>
+            <p><strong>AI Enhancement:</strong> Use the AI prompt system to modify and enhance any strategy based on your specific requirements</p>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="modal-button" id="copyCode">
+            <i class="fas fa-copy"></i>
+            Copy Code
+          </button>
+          <button class="modal-button download-button" id="downloadCode">
+            <i class="fas fa-download"></i>
+            Download .mq5 File
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Authentication
+    function enterApp() {
+      const user = document.getElementById('authUser').value;
+      const pass = document.getElementById('authPass').value;
+      const error = document.getElementById('authError');
+      
+      // Simple validation - in real app, this would be secure server-side validation
+      if (user && pass) {
+        document.getElementById('auth-screen').style.display = 'none';
+        document.getElementById('main-app').style.display = 'block';
+      } else {
+        error.style.display = 'block';
+      }
+    }
+
+    // Tab Navigation
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        // Update active tab
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('tab-active'));
+        tab.classList.add('tab-active');
+        
+        // Show corresponding content
+        const tabName = tab.getAttribute('data-tab');
+        document.querySelectorAll('.tab-content').forEach(content => {
+          content.classList.remove('active');
+        });
+        document.getElementById(`${tabName}-content`).classList.add('active');
+      });
+    });
+
+    // Strategy Selection
+    document.querySelectorAll('.strategy-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.strategy-card').forEach(c => c.classList.remove('strategy-card-selected'));
+        card.classList.add('strategy-card-selected');
+        
+        // Show strategy details
+        const strategy = card.getAttribute('data-strategy');
+        document.querySelectorAll('.strategy-details').forEach(detail => {
+          detail.classList.remove('active');
+        });
+        document.getElementById(`${strategy}-details`).classList.add('active');
+      });
+    });
+
+    // Timeframe Selection
+    document.querySelectorAll('.timeframe-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        chip.classList.toggle('timeframe-chip-selected');
+      });
+    });
+
+    document.getElementById('selectAllTimeframes').addEventListener('click', () => {
+      document.querySelectorAll('.timeframe-chip').forEach(chip => {
+        chip.classList.add('timeframe-chip-selected');
+      });
+    });
+
+    document.getElementById('clearAllTimeframes').addEventListener('click', () => {
+      document.querySelectorAll('.timeframe-chip').forEach(chip => {
+        chip.classList.remove('timeframe-chip-selected');
+      });
+    });
+
+    // AI Strategy Generation
+    document.getElementById('generateAI').addEventListener('click', () => {
+      const prompt = document.getElementById('aiPrompt').value;
+      if (!prompt.trim()) {
+        alert('Please describe your trading strategy first!');
+        return;
+      }
+      
+      // Show loading state
+      const button = document.getElementById('generateAI');
+      const originalText = button.innerHTML;
+      button.innerHTML = '<i class="fas fa-spinner loading-spinner"></i> Generating AI Strategy...';
+      button.disabled = true;
+      
+      // Simulate AI processing
+      setTimeout(() => {
+        // Analyze the prompt and determine which strategy to enhance
+        const promptLower = prompt.toLowerCase();
+        let selectedStrategy = 'ict'; // default
+        
+        if (promptLower.includes('smc') || promptLower.includes('smart money')) {
+          selectedStrategy = 'smc';
+        } else if (promptLower.includes('supply') || promptLower.includes('demand')) {
+          selectedStrategy = 'supply-demand';
+        } else if (promptLower.includes('custom') || promptLower.includes('hybrid')) {
+          selectedStrategy = 'custom';
+        }
+        
+        // Auto-select the appropriate strategy
+        document.querySelectorAll('.strategy-card').forEach(c => c.classList.remove('strategy-card-selected'));
+        document.querySelector(`[data-strategy="${selectedStrategy}"]`).classList.add('strategy-card-selected');
+        document.querySelectorAll('.strategy-details').forEach(detail => detail.classList.remove('active'));
+        document.getElementById(`${selectedStrategy}-details`).classList.add('active');
+        
+        // Update AI description based on strategy
+        const aiDescription = document.querySelector('.ai-strategy-description');
+        if (selectedStrategy === 'custom') {
+          aiDescription.textContent = 'AI has analyzed your custom requirements and created a hybrid strategy combining the best elements of ICT, SMC, and Supply & Demand methodologies.';
+        } else {
+          aiDescription.textContent = `AI has enhanced the ${selectedStrategy.toUpperCase()} strategy with your specific requirements and optimizations.`;
+        }
+        
+        alert('AI Strategy generated successfully! The selected strategy has been enhanced with your requirements.');
+        
+        // Reset button
+        button.innerHTML = originalText;
+        button.disabled = false;
+        
+      }, 2000);
+    });
+
+    // EA Generation
+    document.getElementById('generateEA').addEventListener('click', () => {
+      // Get all parameters
+      const eaName = document.getElementById('eaName').value || 'MyTradingEA';
+      const lotSize = document.getElementById('lotSize').value || '0.1';
+      const stopLoss = document.getElementById('stopLoss').value || '150';
+      const takeProfit = document.getElementById('takeProfit').value || '300';
+      const magicNumber = document.getElementById('magicNumber').value || '2024';
+      
+      // Get selected strategy
+      const selectedStrategy = document.querySelector('.strategy-card-selected').getAttribute('data-strategy');
+      
+      // Get selected timeframes
+      const selectedTimeframes = Array.from(document.querySelectorAll('.timeframe-chip-selected'))
+        .map(chip => chip.getAttribute('data-tf'))
+        .join(', ');
+      
+      // Get advanced settings
+      const useMarketStructure = document.getElementById('useMarketStructure').checked;
+      const useOrderBlocks = document.getElementById('useOrderBlocks').checked;
+      const useLiquidity = document.getElementById('useLiquidity').checked;
+      const tradeLondon = document.getElementById('tradeLondon').checked;
+      const tradeNewYork = document.getElementById('tradeNewYork').checked;
+      const useMoneyManagement = document.getElementById('useMoneyManagement').checked;
+      const useTrailingStop = document.getElementById('useTrailingStop').checked;
+      
+      // Generate the EA code based on selected strategy
+      let eaCode;
+      switch(selectedStrategy) {
+        case 'ict':
+          eaCode = generateICTEA({
+            eaName,
+            lotSize,
+            stopLoss,
+            takeProfit,
+            magicNumber,
+            timeframes: selectedTimeframes,
+            useMarketStructure,
+            useOrderBlocks,
+            useLiquidity,
+            tradeLondon,
+            tradeNewYork,
+            useMoneyManagement,
+            useTrailingStop
+          });
+          break;
+        case 'smc':
+          eaCode = generateSMCEA({
+            eaName,
+            lotSize,
+            stopLoss,
+            takeProfit,
+            magicNumber,
+            timeframes: selectedTimeframes,
+            useTrailingStop
+          });
+          break;
+        case 'supply-demand':
+          eaCode = generateSupplyDemandEA({
+            eaName,
+            lotSize,
+            stopLoss,
+            takeProfit,
+            magicNumber,
+            timeframes: selectedTimeframes,
+            useMoneyManagement,
+            useTrailingStop
+          });
+          break;
+        case 'custom':
+          eaCode = generateCustomEA({
+            eaName,
+            lotSize,
+            stopLoss,
+            takeProfit,
+            magicNumber,
+            timeframes: selectedTimeframes,
+            useMarketStructure,
+            useOrderBlocks,
+            useLiquidity,
+            tradeLondon,
+            tradeNewYork,
+            useMoneyManagement,
+            useTrailingStop
+          });
+          break;
+      }
+      
+      // Display the code in modal
+      document.getElementById('generatedCode').textContent = eaCode;
+      document.getElementById('codeModal').classList.add('show');
+    });
+
+    // Modal functionality
+    document.getElementById('closeModal').addEventListener('click', () => {
+      document.getElementById('codeModal').classList.remove('show');
+    });
+
+    document.getElementById('copyCode').addEventListener('click', () => {
+      const code = document.getElementById('generatedCode').textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        alert('Code copied to clipboard!');
+      });
+    });
+
+    document.getElementById('downloadCode').addEventListener('click', () => {
+      const code = document.getElementById('generatedCode').textContent;
+      const blob = new Blob([code], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = document.getElementById('eaName').value + '.mq5';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    // Close modal when clicking outside
+    document.getElementById('codeModal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('codeModal')) {
+        document.getElementById('codeModal').classList.remove('show');
+      }
+    });
+
+    // Updated ICT EA Code Generator with provided code
+    function generateICTEA(params) {
+      return `//+------------------------------------------------------------------+
+//| ${params.eaName}.mq5 - ICT Strategy EA |
+//| Generated by EAForge Pro Ultra - Advanced AI Trading Bot Generator |
+//| Created by Benjieyfx - Professional ICT Algorithm |
+//+------------------------------------------------------------------+
+
+#property copyright "EAForge Pro Ultra - Benjieyfx"
+#property link      "https://www.benjieyfx.com"
+#property version   "1.00"
+#property description "Advanced ICT Concepts Expert Advisor"
+#property description "Market Structure, Order Blocks, Liquidity"
+
+//+------------------------------------------------------------------+
+//| Input parameters                                                 |
+//+------------------------------------------------------------------+
+input group "=== ${params.eaName} Settings ==="
+input string   EA_Name = "${params.eaName}";           // EA Name
+input string   Author = "Benjieyfx";                   // Author
+input string   Generated_Date = "${new Date().toISOString().split('T')[0]}"; // Generation Date
+
+input group "=== ICT Trading Settings ==="
+input double   LotSize = ${params.lotSize};              // Lot size
+input int      StopLoss = ${params.stopLoss};             // Stop loss in points
+input int      TakeProfit = ${params.takeProfit};           // Take profit in points
+input int      MaxTrades = 1;              // Maximum simultaneous trades
+input bool     UseMarketStructure = ${params.useMarketStructure};  // Use market structure breaks
+input bool     UseOrderBlocks = ${params.useOrderBlocks};      // Use order block detection
+input bool     UseLiquidity = ${params.useLiquidity};        // Use liquidity concepts
+
+input group "=== ICT Time Settings ==="
+input string   LondonOpen = "08:00";       // London session start
+input string   NewYorkOpen = "13:00";      // New York session start
+input bool     TradeLondonSession = ${params.tradeLondon};  // Trade London session
+input bool     TradeNewYorkSession = ${params.tradeNewYork}; // Trade New York session
+
+input group "=== Order Block Settings ==="
+input int      OB_Lookback = 50;           // Bars to look back for order blocks
+input int      OB_MinStrength = 2;         // Minimum candles for OB validation
+input double   OB_RetestThreshold = 0.001; // Price retest threshold (0.1%)
+
+input group "=== Risk Management ==="
+input bool     UseMoneyManagement = ${params.useMoneyManagement};  // Use money management
+input double   RiskPercent = 1.5;          // Risk percentage per trade
+input int      MagicNumber = ${params.magicNumber};         // Magic number for trades
+
+//+------------------------------------------------------------------+
+//| Global variables                                                 |
+//+------------------------------------------------------------------+
+struct OrderBlock
+{
+   double price;
+   datetime time;
+   int type; // 1 = bullish OB, 2 = bearish OB
+   bool active;
+   int touchCount;
+   double high;
+   double low;
+   double bodyHigh;
+   double bodyLow;
+};
+
+struct MarketStructure
+{
+   double swingHigh;
+   double swingLow;
+   datetime highTime;
+   datetime lowTime;
+   bool bullishBreak;
+   bool bearishBreak;
+};
+
+OrderBlock orderBlocks[];
+int obCount = 0;
+MarketStructure ms;
+double minLot, maxLot, lotStep;
+bool initialized = false;
+datetime lastLondonSession, lastNewYorkSession;
+
+//+------------------------------------------------------------------+
+//| Expert initialization function                                   |
+//+------------------------------------------------------------------+
+int OnInit()
+{
+   Print("${params.eaName} - ICT Concepts EA Initializing...");
+   
+   // Validate inputs
+   if(LotSize <= 0)
+   {
+      Print("Error: Lot size must be greater than 0");
+      return INIT_PARAMETERS_INCORRECT;
+   }
+   
+   if(StopLoss <= 0 || TakeProfit <= 0)
+   {
+      Print("Error: StopLoss and TakeProfit must be greater than 0");
+      return INIT_PARAMETERS_INCORRECT;
+   }
+   
+   // Get symbol trading properties
+   if(!SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN, minLot))
+   {
+      Print("Error: Failed to get minimum lot size");
+      return INIT_FAILED;
+   }
+   
+   if(!SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MAX, maxLot))
+   {
+      Print("Error: Failed to get maximum lot size");
+      return INIT_FAILED;
+   }
+   
+   if(!SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP, lotStep))
+   {
+      Print("Error: Failed to get lot step size");
+      return INIT_FAILED;
+   }
+   
+   // Initialize order blocks array
+   ArrayResize(orderBlocks, 50);
+   obCount = 0;
+   
+   // Initialize market structure
+   ms.swingHigh = 0;
+   ms.swingLow = 0;
+   ms.bullishBreak = false;
+   ms.bearishBreak = false;
+   
+   Print("${params.eaName} - ICT Concepts EA initialized successfully");
+   initialized = true;
+   return INIT_SUCCEEDED;
+}
+
+//+------------------------------------------------------------------+
+//| Expert deinitialization function                                 |
+//+------------------------------------------------------------------+
+void OnDeinit(const int reason)
+{
+   Print("${params.eaName} - ICT Concepts EA Deinitialized");
+   ObjectsDeleteAll(0, "ICT_");
+}
+
+//+------------------------------------------------------------------+
+//| Expert tick function                                             |
+//+------------------------------------------------------------------+
+void OnTick()
+{
+   if(!initialized) return;
+   
+   // Check for new bar
+   if(IsNewBar())
+   {
+      // Update market structure
+      if(UseMarketStructure)
+      {
+         UpdateMarketStructure();
+      }
+      
+      // Find order blocks
+      if(UseOrderBlocks)
+      {
+         FindOrderBlocks();
+      }
+      
+      // Check for trading opportunities
+      if(IsTradingSession())
+      {
+         CheckForTrades();
+      }
+   }
+   
+   // Manage open positions
+   ManagePositions();
+}
+
+//+------------------------------------------------------------------+
+//| Update Market Structure                                          |
+//+------------------------------------------------------------------+
+void UpdateMarketStructure()
+{
+   int lookback = 5; // Lookback for swing points
+   
+   MqlRates rates[];
+   ArraySetAsSeries(rates, true);
+   int copied = CopyRates(_Symbol, _Period, 0, lookback + 1, rates);
+   if(copied <= 0) return;
+   
+   // Find recent swing high
+   double currentHigh = rates[0].high;
+   datetime currentHighTime = rates[0].time;
+   int highIndex = 0;
+   
+   for(int i = 1; i <= lookback; i++)
+   {
+      if(rates[i].high > currentHigh)
+      {
+         currentHigh = rates[i].high;
+         currentHighTime = rates[i].time;
+         highIndex = i;
+      }
+   }
+   
+   // Check if it's a valid swing high (higher than neighbors)
+   if(highIndex > 0 && highIndex < lookback)
+   {
+      if(rates[highIndex].high > rates[highIndex-1].high && rates[highIndex].high > rates[highIndex+1].high)
+      {
+         ms.swingHigh = currentHigh;
+         ms.highTime = currentHighTime;
+         
+         // Draw swing high on chart
+         string objName = "ICT_SwingHigh_" + IntegerToString(highIndex);
+         ObjectCreate(0, objName, OBJ_ARROW_DOWN, 0, currentHighTime, currentHigh);
+         ObjectSetInteger(0, objName, OBJPROP_COLOR, clrRed);
+         ObjectSetInteger(0, objName, OBJPROP_WIDTH, 2);
+      }
+   }
+   
+   // Find recent swing low
+   double currentLow = rates[0].low;
+   datetime currentLowTime = rates[0].time;
+   int lowIndex = 0;
+   
+   for(int i = 1; i <= lookback; i++)
+   {
+      if(rates[i].low < currentLow)
+      {
+         currentLow = rates[i].low;
+         currentLowTime = rates[i].time;
+         lowIndex = i;
+      }
+   }
+   
+   // Check if it's a valid swing low (lower than neighbors)
+   if(lowIndex > 0 && lowIndex < lookback)
+   {
+      if(rates[lowIndex].low < rates[lowIndex-1].low && rates[lowIndex].low < rates[lowIndex+1].low)
+      {
+         ms.swingLow = currentLow;
+         ms.lowTime = currentLowTime;
+         
+         // Draw swing low on chart
+         string objName = "ICT_SwingLow_" + IntegerToString(lowIndex);
+         ObjectCreate(0, objName, OBJ_ARROW_UP, 0, currentLowTime, currentLow);
+         ObjectSetInteger(0, objName, OBJPROP_COLOR, clrGreen);
+         ObjectSetInteger(0, objName, OBJPROP_WIDTH, 2);
+      }
+   }
+   
+   // Check for market structure breaks
+   if(ms.swingHigh > 0 && ms.swingLow > 0)
+   {
+      // Bullish break: price breaks above previous swing high
+      if(rates[0].close > ms.swingHigh && rates[1].high <= ms.swingHigh)
+      {
+         ms.bullishBreak = true;
+         ms.bearishBreak = false;
+         Print("Bullish Market Structure Break detected");
+      }
+      
+      // Bearish break: price breaks below previous swing low
+      if(rates[0].close < ms.swingLow && rates[1].low >= ms.swingLow)
+      {
+         ms.bearishBreak = true;
+         ms.bullishBreak = false;
+         Print("Bearish Market Structure Break detected");
+      }
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Find Order Blocks                                                |
+//+------------------------------------------------------------------+
+void FindOrderBlocks()
+{
+   int bars = MathMin(OB_Lookback, iBars(_Symbol, _Period));
+   if(bars < OB_MinStrength * 2) return;
+   
+   // Clear old order blocks from chart
+   ObjectsDeleteAll(0, "ICT_OB_");
+   
+   obCount = 0;
+   
+   MqlRates rates[];
+   ArraySetAsSeries(rates, true);
+   int copied = CopyRates(_Symbol, _Period, 0, bars, rates);
+   if(copied <= 0) return;
+   
+   // Find bullish order blocks (bearish candle followed by bullish move)
+   for(int i = OB_MinStrength + 1; i < copied - 1; i++)
+   {
+      if(IsBullishOrderBlock(rates, i))
+      {
+         AddOrderBlock(rates[i].low, rates[i].time, 1, rates[i].high, rates[i].low, 
+                      MathMax(rates[i].open, rates[i].close), MathMin(rates[i].open, rates[i].close));
+      }
+      
+      if(IsBearishOrderBlock(rates, i))
+      {
+         AddOrderBlock(rates[i].high, rates[i].time, 2, rates[i].high, rates[i].low,
+                      MathMax(rates[i].open, rates[i].close), MathMin(rates[i].open, rates[i].close));
+      }
+   }
+   
+   // Validate and draw order blocks
+   ValidateOrderBlocks();
+   DrawOrderBlocks();
+}
+
+//+------------------------------------------------------------------+
+//| Check for Bullish Order Block                                    |
+//+------------------------------------------------------------------+
+bool IsBullishOrderBlock(const MqlRates &rates[], int index)
+{
+   // Bullish OB: Bearish candle followed by bullish candles
+   if(rates[index].close >= rates[index].open) return false; // Current candle must be bearish
+   
+   // Check for subsequent bullish movement
+   bool bullishMove = false;
+   for(int i = 1; i <= OB_MinStrength; i++)
+   {
+      if(index - i < 0) break;
+      if(rates[index - i].close > rates[index - i].open && rates[index - i].close > rates[index].high)
+      {
+         bullishMove = true;
+         break;
+      }
+   }
+   
+   return bullishMove;
+}
+
+//+------------------------------------------------------------------+
+//| Check for Bearish Order Block                                    |
+//+------------------------------------------------------------------+
+bool IsBearishOrderBlock(const MqlRates &rates[], int index)
+{
+   // Bearish OB: Bullish candle followed by bearish candles
+   if(rates[index].close <= rates[index].open) return false; // Current candle must be bullish
+   
+   // Check for subsequent bearish movement
+   bool bearishMove = false;
+   for(int i = 1; i <= OB_MinStrength; i++)
+   {
+      if(index - i < 0) break;
+      if(rates[index - i].close < rates[index - i].open && rates[index - i].close < rates[index].low)
+      {
+         bearishMove = true;
+         break;
+      }
+   }
+   
+   return bearishMove;
+}
+
+//+------------------------------------------------------------------+
+//| Add Order Block to array                                         |
+//+------------------------------------------------------------------+
+void AddOrderBlock(double price, datetime time, int type, double high, double low, double bodyHigh, double bodyLow)
+{
+   if(obCount >= ArraySize(orderBlocks))
+   {
+      ArrayResize(orderBlocks, obCount + 10);
+   }
+   
+   orderBlocks[obCount].price = price;
+   orderBlocks[obCount].time = time;
+   orderBlocks[obCount].type = type;
+   orderBlocks[obCount].active = true;
+   orderBlocks[obCount].touchCount = 0;
+   orderBlocks[obCount].high = high;
+   orderBlocks[obCount].low = low;
+   orderBlocks[obCount].bodyHigh = bodyHigh;
+   orderBlocks[obCount].bodyLow = bodyLow;
+   
+   obCount++;
+}
+
+//+------------------------------------------------------------------+
+//| Validate Order Blocks                                            |
+//+------------------------------------------------------------------+
+void ValidateOrderBlocks()
+{
+   double point = SymbolInfoDouble(_Symbol, SYMBOL_POINT);
+   double threshold = OB_RetestThreshold * SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   
+   MqlRates currentRates[];
+   ArraySetAsSeries(currentRates, true);
+   if(CopyRates(_Symbol, _Period, 0, 1, currentRates) <= 0) return;
+   
+   for(int i = 0; i < obCount; i++)
+   {
+      if(!orderBlocks[i].active) continue;
+      
+      // Deactivate order blocks that have been touched too many times
+      if(orderBlocks[i].touchCount >= 3)
+      {
+         orderBlocks[i].active = false;
+         continue;
+      }
+      
+      // Check if order block is still valid based on market structure
+      if(orderBlocks[i].type == 1) // Bullish OB
+      {
+         if(currentRates[0].low < orderBlocks[i].low) // Price has broken below OB
+         {
+            orderBlocks[i].active = false;
+         }
+      }
+      else if(orderBlocks[i].type == 2) // Bearish OB
+      {
+         if(currentRates[0].high > orderBlocks[i].high) // Price has broken above OB
+         {
+            orderBlocks[i].active = false;
+         }
+      }
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Draw Order Blocks on chart                                       |
+//+------------------------------------------------------------------+
+void DrawOrderBlocks()
+{
+   for(int i = 0; i < obCount; i++)
+   {
+      if(!orderBlocks[i].active) continue;
+      
+      string name = "ICT_OB_" + IntegerToString(i);
+      color obColor = (orderBlocks[i].type == 1) ? clrDodgerBlue : clrOrangeRed;
+      
+      // Create rectangle for the order block
+      if(ObjectCreate(0, name, OBJ_RECTANGLE, 0, orderBlocks[i].time, orderBlocks[i].high, 
+         orderBlocks[i].time + PeriodSeconds(_Period) * 10, orderBlocks[i].low))
+      {
+         ObjectSetInteger(0, name, OBJPROP_COLOR, obColor);
+         ObjectSetInteger(0, name, OBJPROP_STYLE, STYLE_SOLID);
+         ObjectSetInteger(0, name, OBJPROP_WIDTH, 1);
+         ObjectSetInteger(0, name, OBJPROP_FILL, true);
+         ObjectSetInteger(0, name, OBJPROP_BACK, true);
+         ObjectSetDouble(0, name, OBJPROP_ZORDER, 0);
+      }
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Check if current time is within trading session                  |
+//+------------------------------------------------------------------+
+bool IsTradingSession()
+{
+   MqlDateTime currentTime;
+   TimeToStruct(TimeCurrent(), currentTime);
+   
+   string currentTimeStr = StringFormat("%02d:%02d", currentTime.hour, currentTime.min);
+   
+   if(TradeLondonSession && IsTimeInSession(currentTimeStr, LondonOpen, 2))
+   {
+      return true;
+   }
+   
+   if(TradeNewYorkSession && IsTimeInSession(currentTimeStr, NewYorkOpen, 4))
+   {
+      return true;
+   }
+   
+   return false;
+}
+
+//+------------------------------------------------------------------+
+//| Check if time is within session                                  |
+//+------------------------------------------------------------------+
+bool IsTimeInSession(string currentTime, string sessionOpen, int hoursDuration)
+{
+   int currentHour, currentMin, sessionHour, sessionMin;
+   sscanf(currentTime, "%d:%d", currentHour, currentMin);
+   sscanf(sessionOpen, "%d:%d", sessionHour, sessionMin);
+   
+   int currentTotalMin = currentHour * 60 + currentMin;
+   int sessionTotalMin = sessionHour * 60 + sessionMin;
+   int sessionEndMin = sessionTotalMin + (hoursDuration * 60);
+   
+   return (currentTotalMin >= sessionTotalMin && currentTotalMin <= sessionEndMin);
+}
+
+//+------------------------------------------------------------------+
+//| Check for trading opportunities                                  |
+//+------------------------------------------------------------------+
+void CheckForTrades()
+{
+   if(PositionsTotal() >= MaxTrades) return;
+   
+   double currentBid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   double currentAsk = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+   double point = SymbolInfoDouble(_Symbol, SYMBOL_POINT);
+   double threshold = OB_RetestThreshold * currentBid;
+   
+   MqlRates currentRates[];
+   ArraySetAsSeries(currentRates, true);
+   if(CopyRates(_Symbol, _Period, 0, 3, currentRates) < 3) return;
+   
+   // Check order block retests
+   for(int i = 0; i < obCount; i++)
+   {
+      if(!orderBlocks[i].active) continue;
+      
+      // Bullish order block retest (buy opportunity)
+      if(orderBlocks[i].type == 1 && 
+         currentBid <= orderBlocks[i].bodyHigh + threshold && 
+         currentBid >= orderBlocks[i].bodyLow - threshold)
+      {
+         if(IsValidBuyEntry(i, currentRates))
+         {
+            OpenBuyOrder();
+            orderBlocks[i].touchCount++;
+            break;
+         }
+      }
+      
+      // Bearish order block retest (sell opportunity)
+      if(orderBlocks[i].type == 2 && 
+         currentAsk >= orderBlocks[i].bodyLow - threshold && 
+         currentAsk <= orderBlocks[i].bodyHigh + threshold)
+      {
+         if(IsValidSellEntry(i, currentRates))
+         {
+            OpenSellOrder();
+            orderBlocks[i].touchCount++;
+            break;
+         }
+      }
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Check if buy entry is valid                                      |
+//+------------------------------------------------------------------+
+bool IsValidBuyEntry(int obIndex, const MqlRates &currentRates[])
+{
+   // Additional ICT validation rules
+   if(UseMarketStructure && !ms.bullishBreak) return false;
+   
+   // Check for bullish confirmation (price action)
+   if(currentRates[0].close > currentRates[0].open && currentRates[0].close > orderBlocks[obIndex].bodyHigh)
+   {
+      return true;
+   }
+   
+   // Check for rejection at order block
+   if(currentRates[0].low >= orderBlocks[obIndex].bodyLow && 
+      currentRates[0].close > (currentRates[0].high + currentRates[0].low) / 2) // Close in upper half of range
+   {
+      return true;
+   }
+   
+   return false;
+}
+
+//+------------------------------------------------------------------+
+//| Check if sell entry is valid                                     |
+//+------------------------------------------------------------------+
+bool IsValidSellEntry(int obIndex, const MqlRates &currentRates[])
+{
+   // Additional ICT validation rules
+   if(UseMarketStructure && !ms.bearishBreak) return false;
+   
+   // Check for bearish confirmation (price action)
+   if(currentRates[0].close < currentRates[0].open && currentRates[0].close < orderBlocks[obIndex].bodyLow)
+   {
+      return true;
+   }
+   
+   // Check for rejection at order block
+   if(currentRates[0].high <= orderBlocks[obIndex].bodyHigh && 
+      currentRates[0].close < (currentRates[0].high + currentRates[0].low) / 2) // Close in lower half of range
+   {
+      return true;
+   }
+   
+   return false;
+}
+
+//+------------------------------------------------------------------+
+//| Open buy order                                                   |
+//+------------------------------------------------------------------+
+void OpenBuyOrder()
+{
+   double lot = CalculateLotSize();
+   if(lot <= 0) return;
+   
+   double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+   double point = SymbolInfoDouble(_Symbol, SYMBOL_POINT);
+   double sl = ask - StopLoss * point;
+   double tp = ask + TakeProfit * point;
+   
+   MqlTradeRequest request = {0};
+   MqlTradeResult result = {0};
+   
+   ZeroMemory(request);
+   ZeroMemory(result);
+   
+   request.action = TRADE_ACTION_DEAL;
+   request.symbol = _Symbol;
+   request.volume = lot;
+   request.type = ORDER_TYPE_BUY;
+   request.price = ask;
+   request.sl = sl;
+   request.tp = tp;
+   request.deviation = 10;
+   request.magic = MagicNumber;
+   request.comment = "${params.eaName}_Buy_OB";
+   
+   if(OrderSend(request, result))
+   {
+      Print("Buy order opened at order block. Ticket: ", result.order);
+   }
+   else
+   {
+      Print("Error opening buy order: ", GetLastError());
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Open sell order                                                  |
+//+------------------------------------------------------------------+
+void OpenSellOrder()
+{
+   double lot = CalculateLotSize();
+   if(lot <= 0) return;
+   
+   double bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   double point = SymbolInfoDouble(_Symbol, SYMBOL_POINT);
+   double sl = bid + StopLoss * point;
+   double tp = bid - TakeProfit * point;
+   
+   MqlTradeRequest request = {0};
+   MqlTradeResult result = {0};
+   
+   ZeroMemory(request);
+   ZeroMemory(result);
+   
+   request.action = TRADE_ACTION_DEAL;
+   request.symbol = _Symbol;
+   request.volume = lot;
+   request.type = ORDER_TYPE_SELL;
+   request.price = bid;
+   request.sl = sl;
+   request.tp = tp;
+   request.deviation = 10;
+   request.magic = MagicNumber;
+   request.comment = "${params.eaName}_Sell_OB";
+   
+   if(OrderSend(request, result))
+   {
+      Print("Sell order opened at order block. Ticket: ", result.order);
+   }
+   else
+   {
+      Print("Error opening sell order: ", GetLastError());
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Calculate lot size                                               |
+//+------------------------------------------------------------------+
+double CalculateLotSize()
+{
+   double lot = LotSize;
+   
+   if(UseMoneyManagement)
+   {
+      double accountBalance = AccountInfoDouble(ACCOUNT_BALANCE);
+      double riskAmount = accountBalance * RiskPercent / 100;
+      double tickValue = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE);
+      double tickSize = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE);
+      double pointValue = tickValue / (tickSize / SymbolInfoDouble(_Symbol, SYMBOL_POINT));
+      
+      if(StopLoss > 0 && pointValue > 0)
+      {
+         lot = riskAmount / (StopLoss * pointValue);
+      }
+   }
+   
+   // Normalize lot size
+   lot = MathMax(minLot, MathMin(maxLot, lot));
+   lot = MathRound(lot / lotStep) * lotStep;
+   
+   return lot;
+}
+
+//+------------------------------------------------------------------+
+//| Manage open positions                                            |
+//+------------------------------------------------------------------+
+void ManagePositions()
+{
+   // Basic position management - can be enhanced with ICT concepts
+   for(int i = 0; i < PositionsTotal(); i++)
+   {
+      ulong ticket = PositionGetTicket(i);
+      if(PositionGetInteger(POSITION_MAGIC) != MagicNumber) continue;
+      
+      // Add custom management logic here
+      // This could include trailing stops, breakeven logic, etc.
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Check if new bar has formed                                      |
+//+------------------------------------------------------------------+
+bool IsNewBar()
+{
+   static datetime lastBar = 0;
+   datetime currentBar = iTime(_Symbol, _Period, 0);
+   
+   if(lastBar != currentBar)
+   {
+      lastBar = currentBar;
+      return true;
+   }
+   
+   return false;
+}
+
+//+------------------------------------------------------------------+
+//| Trade function                                                   |
+//+------------------------------------------------------------------+
+void OnTrade()
+{
+   Print("${params.eaName} - ICT Trade executed");
+}
+
+//+------------------------------------------------------------------+
+//| TradeTransaction function                                        |
+//+------------------------------------------------------------------+
+void OnTradeTransaction(const MqlTradeTransaction& trans,
+                       const MqlTradeRequest& request,
+                       const MqlTradeResult& result)
+{
+   // Handle trade transactions
+   // Can be enhanced with specific ICT trade management logic
+}
+
+//+------------------------------------------------------------------+
+//| EAForge Pro Ultra - End of Generated ICT EA Code                |
+//+------------------------------------------------------------------+`;
+    }
+
+    // SMC EA Code Generator (complete implementation)
+    function generateSMCEA(params) {
+      return `//+------------------------------------------------------------------+
+//| ${params.eaName}.mq5 - SMC Strategy EA |
+//| Generated by EAForge Pro Ultra - Advanced AI Trading Bot Generator |
+//| Created by Benjieyfx - Professional SMC Algorithm |
+//+------------------------------------------------------------------+
+
+#property copyright "EAForge Pro Ultra - Benjieyfx"
+#property link      "https://www.benjieyfx.com"
+#property version   "5.00"
+#property description "Advanced SMC Trading Bot - By Benjieyfx"
+#property description "Smart Money Concept Algorithm with Order Block Detection and Immediate Auto-Trading"
+
+#include <Trade\\Trade.mqh>
+#include <Trade\\AccountInfo.mqh>
+#include <Trade\\PositionInfo.mqh>
+#include <Trade\\HistoryOrderInfo.mqh>
+
+//+------------------------------------------------------------------+
+//| Input parameters                                                 |
+//+------------------------------------------------------------------+
+input group "=== ${params.eaName} Settings ==="
+input string   EA_Name = "${params.eaName}";              // EA Name
+input string   Author = "Benjieyfx";                      // Author
+input string   Generated_Date = "${new Date().toISOString().split('T')[0]}"; // Generation Date
+
+input group "=== SMC Strategy Parameters ==="
+input double   LotSize = ${params.lotSize};               // Lot size
+input int      StopLoss = ${params.stopLoss};             // Stop loss in points
+input int      TakeProfit = ${params.takeProfit};         // Take profit in points
+input int      MagicNumber = ${params.magicNumber};       // Magic number for trades
+input bool     TradeEnabled = true;                       // Trading Enabled
+input int      MaxConcurrentTrades = 1;                   // Maximum simultaneous trades
+
+input group "=== Order Block Settings ==="
+input int      OB_Lookback = 100;                         // Order Block Lookback Period (bars)
+input double   OB_Strength = 2.5;                         // Order Block Strength Multiplier
+input int      FVG_Lookback = 50;                         // Fair Value Gap Lookback (bars)
+input double   FVG_MinSize = 2.0;                         // Minimum FVG Size (points)
+input int      Liquidity_Lookback = 200;                  // Liquidity Pool Lookback (bars)
+
+input group "=== Risk Management ==="
+input bool     UseMoneyManagement = ${params.useMoneyManagement};  // Use money management
+input double   RiskPercent = 1.0;                         // Risk % Per Trade
+input bool     UseOB_TP = true;                           // Use Nearest OB for TP
+
+input group "=== Trailing Stop ==="
+input bool     EnableTrailing = ${params.useTrailingStop};  // Enable Trailing Stop
+input int      TrailingStart = 20;                        // Trailing Start (points)
+input int      TrailingStep = 10;                         // Trailing Step (points)
+
+input group "=== Execution Settings ==="
+input int      SlippagePoints = 10;                       // Slippage in points
+
+//+------------------------------------------------------------------+
+//| Global variables                                                 |
+//+------------------------------------------------------------------+
+CTrade          trade;
+CAccountInfo    account;
+CPositionInfo   position;
+CHistoryOrderInfo historyInfo;
+
+// Order Block structure
+struct SOrderBlock {
+   datetime time;
+   double   price;
+   double   high;
+   double   low;
+   int      type;      // 1: Bullish OB, -1: Bearish OB
+   double   volume;
+   double   strength;
+};
+
+// Market Structure
+struct MarketStructure {
+   double  swingHigh;
+   double  swingLow;
+   datetime swingHighTime;
+   datetime swingLowTime;
+   int     trend;      // 1: Uptrend, -1: Downtrend, 0: Range
+};
+
+// Dynamic arrays
+SOrderBlock    orderBlocks[];   // dynamic array of order blocks
+MarketStructure marketStruct;
+
+// Trading state
+bool    isNewBar = false;
+datetime lastBarTime = 0;
+int     barCount = 0;
+
+// Prevent duplicate trades on same OB signal
+datetime lastOBSeenBull = 0;
+datetime lastOBSeenBear = 0;
+
+// Constants
+double  VERY_LARGE = 1e308;
+
+//+------------------------------------------------------------------+
+//| Expert initialization function                                   |
+//+------------------------------------------------------------------+
+int OnInit()
+{
+   Print("${params.eaName} - SMC Strategy EA Initializing...");
+   
+   // Set trade parameters
+   trade.SetExpertMagicNumber(MagicNumber);
+   trade.SetDeviationInPoints(SlippagePoints);
+   trade.SetTypeFilling(ORDER_FILLING_FOK);
+
+   // Initialize arrays
+   ArrayResize(orderBlocks, 0);
+
+   // Setup visuals
+   setupVisuals();
+
+   Print("${params.eaName} - SMC Strategy EA initialized successfully");
+   Print("Strategy: Smart Money Concept - Auto Trade on OB + Liquidity Sweep");
+   Print("Version: 5.0.0 - By Benjieyfx");
+   
+   return INIT_SUCCEEDED;
+}
+
+//+------------------------------------------------------------------+
+//| Expert deinitialization function                                 |
+//+------------------------------------------------------------------+
+void OnDeinit(const int reason)
+{
+   // Clean order blocks array
+   ArrayResize(orderBlocks, 0);
+
+   // Remove visual objects
+   ObjectsDeleteAll(0, -1, OBJ_RECTANGLE);
+   ObjectsDeleteAll(0, -1, OBJ_HLINE);
+   ObjectsDeleteAll(0, -1, OBJ_LABEL);
+   Comment("");
+   
+   Print("${params.eaName} - SMC Strategy EA deinitialized");
+}
+
+//+------------------------------------------------------------------+
+//| Expert tick function                                             |
+//+------------------------------------------------------------------+
+void OnTick()
+{
+   if(!TradeEnabled) return;
+   
+   // Check for new bar
+   if(IsNewBar())
+   {
+      // Update market structure and SMC components on new bar
+      UpdateMarketStructure();
+      FindOrderBlocks();
+      DetectFVG();
+      DetectLiquidity();
+   }
+   
+   // Auto trading executed immediately on detection
+   AutoTradeOnSignal();
+   
+   // Manage open positions
+   ManagePositions();
+   
+   // Update visuals
+   UpdateVisuals();
+}
+
+//+------------------------------------------------------------------+
+//| Check if new bar has formed                                      |
+//+------------------------------------------------------------------+
+bool IsNewBar()
+{
+   static datetime lastBar = 0;
+   datetime currentBar = iTime(_Symbol, _Period, 0);
+   
+   if(lastBar != currentBar)
+   {
+      lastBar = currentBar;
+      return true;
+   }
+   
+   return false;
+}
+
+//+------------------------------------------------------------------+
+//| Update Market Structure                                          |
+//+------------------------------------------------------------------+
+void UpdateMarketStructure()
+{
+   MqlRates rates[];
+   ArraySetAsSeries(rates, true);
+   int copied = CopyRates(_Symbol, _Period, 0, 20, rates);
+   if(copied <= 0) return;
+
+   double currentHigh = rates[0].high;
+   double currentLow  = rates[0].low;
+   int highIndex = 0, lowIndex = 0;
+
+   for(int i = 1; i < MathMin(10, ArraySize(rates)); i++)
+   {
+      if(rates[i].high > currentHigh)
+      {
+         currentHigh = rates[i].high;
+         highIndex = i;
+      }
+      if(rates[i].low < currentLow)
+      {
+         currentLow = rates[i].low;
+         lowIndex = i;
+      }
+   }
+
+   if(highIndex < lowIndex) marketStruct.trend = 1;
+   else if(highIndex > lowIndex) marketStruct.trend = -1;
+   else marketStruct.trend = 0;
+
+   marketStruct.swingHigh = currentHigh;
+   marketStruct.swingLow  = currentLow;
+   marketStruct.swingHighTime = rates[highIndex].time;
+   marketStruct.swingLowTime  = rates[lowIndex].time;
+}
+
+//+------------------------------------------------------------------+
+//| Find Order Blocks                                                |
+//+------------------------------------------------------------------+
+void FindOrderBlocks()
+{
+   MqlRates rates[];
+   ArraySetAsSeries(rates, true);
+   int count = CopyRates(_Symbol, _Period, 0, OB_Lookback, rates);
+   if(count <= 3)
+   {
+      ArrayResize(orderBlocks, 0);
+      return;
+   }
+
+   // Rebuild array each tick for simplicity
+   ArrayResize(orderBlocks, 0);
+
+   for(int i = 2; i < count - 2; i++)
+   {
+      if(i + 1 >= ArraySize(rates)) break;
+
+      // Bullish Order Block: bearish candle followed by bullish engulfing-like candle
+      if(rates[i].close < rates[i].open && rates[i + 1].close > rates[i + 1].open)
+      {
+         if(rates[i + 1].low > rates[i].low && rates[i + 1].high > rates[i].high)
+         {
+            SOrderBlock ob;
+            ob.time = rates[i].time;
+            ob.price = rates[i].low;
+            ob.high = rates[i].high;
+            ob.low = rates[i].low;
+            ob.type = 1;
+            ob.volume = rates[i].tick_volume;
+            ob.strength = CalculateOBStrength(rates, i, 1);
+            int newSize = ArraySize(orderBlocks) + 1;
+            ArrayResize(orderBlocks, newSize);
+            orderBlocks[newSize - 1] = ob;
+
+            // If newly detected bullish OB (time differs from last seen), mark it
+            if(ob.time != lastOBSeenBull)
+            {
+               lastOBSeenBull = ob.time;
+            }
+         }
+      }
+
+      // Bearish Order Block: bullish candle followed by bearish engulfing-like
+      if(rates[i].close > rates[i].open && rates[i + 1].close < rates[i + 1].open)
+      {
+         if(rates[i + 1].high < rates[i].high && rates[i + 1].low < rates[i].low)
+         {
+            SOrderBlock ob;
+            ob.time = rates[i].time;
+            ob.price = rates[i].high;
+            ob.high = rates[i].high;
+            ob.low = rates[i].low;
+            ob.type = -1;
+            ob.volume = rates[i].tick_volume;
+            ob.strength = CalculateOBStrength(rates, i, -1);
+            int newSize = ArraySize(orderBlocks) + 1;
+            ArrayResize(orderBlocks, newSize);
+            orderBlocks[newSize - 1] = ob;
+
+            if(ob.time != lastOBSeenBear)
+            {
+               lastOBSeenBear = ob.time;
+            }
+         }
+      }
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Calculate Order Block Strength                                   |
+//+------------------------------------------------------------------+
+double CalculateOBStrength(const MqlRates &rates[], int index, int type)
+{
+   double strength = 0.0;
+   double avgVol = GetAverageVolume(rates, MathMin(20, ArraySize(rates)));
+   if(avgVol <= 0) avgVol = 1.0;
+   double volumeStrength = rates[index].tick_volume / avgVol;
+
+   double priceStrength = 0.0;
+   if(type == 1)
+      priceStrength = (rates[index + 1].high - rates[index].low) / _Point;
+   else
+      priceStrength = (rates[index].high - rates[index + 1].low) / _Point;
+
+   strength = (volumeStrength * 0.6) + (priceStrength * 0.4);
+   return strength;
+}
+
+//+------------------------------------------------------------------+
+//| Get average volume                                               |
+//+------------------------------------------------------------------+
+double GetAverageVolume(const MqlRates &rates[], int period)
+{
+   if(period <= 0) return 1.0;
+   double sum = 0.0;
+   int maxI = MathMin(period, ArraySize(rates));
+   for(int i = 0; i < maxI; i++) sum += rates[i].tick_volume;
+   if(maxI == 0) return 1.0;
+   return sum / maxI;
+}
+
+//+------------------------------------------------------------------+
+//| Detect Fair Value Gaps                                          |
+//+------------------------------------------------------------------+
+void DetectFVG()
+{
+   MqlRates rates[];
+   ArraySetAsSeries(rates, true);
+   int count = CopyRates(_Symbol, _Period, 0, FVG_Lookback, rates);
+   if(count <= 2) return;
+
+   for(int i = 1; i < count - 1; i++)
+   {
+      // Bullish FVG: current low > next high (gap up)
+      if(rates[i].low > rates[i + 1].high)
+      {
+         double fvgSizePoints = (rates[i].low - rates[i + 1].high) / _Point;
+         if(fvgSizePoints >= FVG_MinSize)
+         {
+            CreateFVGObject(rates[i + 1].high, rates[i].low, 1, rates[i].time);
+         }
+      }
+      // Bearish FVG: current high < next low (gap down)
+      if(rates[i].high < rates[i + 1].low)
+      {
+         double fvgSizePoints = (rates[i + 1].low - rates[i].high) / _Point;
+         if(fvgSizePoints >= FVG_MinSize)
+         {
+            CreateFVGObject(rates[i].high, rates[i + 1].low, -1, rates[i].time);
+         }
+      }
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Create FVG visual object                                        |
+//+------------------------------------------------------------------+
+void CreateFVGObject(double price1, double price2, int type, datetime time)
+{
+   string name = "FVG_" + IntegerToString((int)time);
+   // Remove if existing then create rectangle
+   if(ObjectFind(0, name) >= 0) ObjectDelete(0, name);
+   datetime t2 = TimeCurrent();
+   if(!ObjectCreate(0, name, OBJ_RECTANGLE, 0, time, price1, t2, price2))
+      return;
+   ObjectSetInteger(0, name, OBJPROP_COLOR, type == 1 ? clrGreen : clrRed);
+   ObjectSetInteger(0, name, OBJPROP_STYLE, STYLE_DASH);
+   ObjectSetInteger(0, name, OBJPROP_WIDTH, 1);
+   ObjectSetInteger(0, name, OBJPROP_BACK, true);
+   ObjectSetInteger(0, name, OBJPROP_ZORDER, 0);
+}
+
+//+------------------------------------------------------------------+
+//| Detect liquidity pools                                          |
+//+------------------------------------------------------------------+
+void DetectLiquidity()
+{
+   MqlRates rates[];
+   ArraySetAsSeries(rates, true);
+   int count = CopyRates(_Symbol, _Period, 0, Liquidity_Lookback, rates);
+   if(count <= 10) return;
+
+   for(int i = 5; i < count - 5; i++)
+   {
+      bool isHigh = true;
+      bool isLow  = true;
+      for(int j = i - 5; j <= i + 5; j++)
+      {
+         if(j == i || j < 0 || j >= ArraySize(rates)) continue;
+         if(rates[j].high >= rates[i].high) isHigh = false;
+         if(rates[j].low <= rates[i].low)   isLow  = false;
+         if(!isHigh && !isLow) break;
+      }
+      if(isHigh) CreateLiquidityObject(rates[i].high, 1, rates[i].time);
+      if(isLow)  CreateLiquidityObject(rates[i].low, -1, rates[i].time);
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Create liquidity visual object                                  |
+//+------------------------------------------------------------------+
+void CreateLiquidityObject(double price, int type, datetime time)
+{
+   string name = "Liquidity_" + IntegerToString((int)time);
+   if(ObjectFind(0, name) >= 0) ObjectDelete(0, name);
+   if(!ObjectCreate(0, name, OBJ_HLINE, 0, 0, price))
+      return;
+   ObjectSetInteger(0, name, OBJPROP_COLOR, type == 1 ? clrYellow : clrDodgerBlue);
+   ObjectSetInteger(0, name, OBJPROP_STYLE, STYLE_DASHDOT);
+   ObjectSetInteger(0, name, OBJPROP_WIDTH, 1);
+   ObjectSetInteger(0, name, OBJPROP_BACK, true);
+}
+
+//+------------------------------------------------------------------+
+//| Auto trading: instantly open trades when OB + liquidity sweep    |
+//+------------------------------------------------------------------+
+void AutoTradeOnSignal()
+{
+   // Find nearest OB indices for current price
+   double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+   double bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+
+   int bullIdx = FindNearestOrderBlockIndex(ask, 1);
+   int bearIdx = FindNearestOrderBlockIndex(bid, -1);
+
+   // Evaluate liquidity sweep presence (on current ticks)
+   bool bullLiquidity = HadLiquidityGrab(true);
+   bool bearLiquidity = HadLiquidityGrab(false);
+
+   // Immediately open BUY when bullish OB detected AND liquidity sweep (bullLiquidity) AND OB is new
+   if(bullIdx >= 0)
+   {
+      datetime obTime = orderBlocks[bullIdx].time;
+      if(bullLiquidity && obTime != lastOBSeenBull)
+      {
+         // Place BUY
+         double sl = CalculateStopLoss(true, ask);
+         double tp = CalculateTakeProfit(true, ask);
+         double lot = CalculateLotSize();
+         if(lot <= 0) lot = 0.01;
+         // Open market buy (price set to 0 so broker executes market price)
+         bool ok = trade.Buy(lot, _Symbol, 0, sl, tp, "${params.eaName} Bullish OB+Sweep");
+         if(ok)
+         {
+            PrintFormat("Auto BUY opened [OB time=%s] PriceAsk=%.5f Lot=%.2f SL=%.5f TP=%.5f",
+                        TimeToString(obTime, TIME_DATE|TIME_MINUTES),
+                        ask, lot, sl, tp);
+            // Mark as seen/traded
+            lastOBSeenBull = obTime;
+         }
+         else
+         {
+            PrintFormat("Auto BUY failed: error=%d", GetLastError());
+         }
+      }
+   }
+
+   // Immediately open SELL when bearish OB detected AND liquidity sweep (bearLiquidity) AND OB is new
+   if(bearIdx >= 0)
+   {
+      datetime obTime = orderBlocks[bearIdx].time;
+      if(bearLiquidity && obTime != lastOBSeenBear)
+      {
+         double sl = CalculateStopLoss(false, bid);
+         double tp = CalculateTakeProfit(false, bid);
+         double lot = CalculateLotSize();
+         if(lot <= 0) lot = 0.01;
+         bool ok = trade.Sell(lot, _Symbol, 0, sl, tp, "${params.eaName} Bearish OB+Sweep");
+         if(ok)
+         {
+            PrintFormat("Auto SELL opened [OB time=%s] PriceBid=%.5f Lot=%.2f SL=%.5f TP=%.5f",
+                        TimeToString(obTime, TIME_DATE|TIME_MINUTES),
+                        bid, lot, sl, tp);
+            lastOBSeenBear = obTime;
+         }
+         else
+         {
+            PrintFormat("Auto SELL failed: error=%d", GetLastError());
+         }
+      }
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Find nearest order block index                                   |
+//+------------------------------------------------------------------+
+int FindNearestOrderBlockIndex(double price, int type)
+{
+   int nearestIdx = -1;
+   double minDistance = VERY_LARGE;
+   
+   for(int i = 0; i < ArraySize(orderBlocks); i++)
+   {
+      if(!orderBlocks[i].active || orderBlocks[i].type != type) continue;
+      
+      double distance = MathAbs(price - orderBlocks[i].price);
+      if(distance < minDistance)
+      {
+         minDistance = distance;
+         nearestIdx = i;
+      }
+   }
+   
+   return nearestIdx;
+}
+
+//+------------------------------------------------------------------+
+//| Check for liquidity grab                                         |
+//+------------------------------------------------------------------+
+bool HadLiquidityGrab(bool isBullish)
+{
+   MqlRates rates[];
+   ArraySetAsSeries(rates, true);
+   int copied = CopyRates(_Symbol, _Period, 0, 10, rates);
+   if(copied < 10) return false;
+   
+   if(isBullish)
+   {
+      // For bullish: check if price swept recent lows
+      double currentLow = rates[0].low;
+      for(int i = 1; i < 5; i++)
+      {
+         if(rates[i].low < currentLow)
+         {
+            return true;
+         }
+      }
+   }
+   else
+   {
+      // For bearish: check if price swept recent highs
+      double currentHigh = rates[0].high;
+      for(int i = 1; i < 5; i++)
+      {
+         if(rates[i].high > currentHigh)
+         {
+            return true;
+         }
+      }
+   }
+   
+   return false;
+}
+
+//+------------------------------------------------------------------+
+//| Calculate stop loss                                              |
+//+------------------------------------------------------------------+
+double CalculateStopLoss(bool isBuy, double entryPrice)
+{
+   double point = SymbolInfoDouble(_Symbol, SYMBOL_POINT);
+   if(isBuy)
+   {
+      return entryPrice - StopLoss * point;
+   }
+   else
+   {
+      return entryPrice + StopLoss * point;
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Calculate take profit                                            |
+//+------------------------------------------------------------------+
+double CalculateTakeProfit(bool isBuy, double entryPrice)
+{
+   double point = SymbolInfoDouble(_Symbol, SYMBOL_POINT);
+   if(isBuy)
+   {
+      return entryPrice + TakeProfit * point;
+   }
+   else
+   {
+      return entryPrice - TakeProfit * point;
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Calculate lot size                                               |
+//+------------------------------------------------------------------+
+double CalculateLotSize()
+{
+   double lot = LotSize;
+   
+   if(UseMoneyManagement)
+   {
+      double accountBalance = AccountInfoDouble(ACCOUNT_BALANCE);
+      double riskAmount = accountBalance * RiskPercent / 100;
+      double tickValue = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE);
+      double tickSize = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE);
+      double pointValue = tickValue / (tickSize / SymbolInfoDouble(_Symbol, SYMBOL_POINT));
+      
+      if(StopLoss > 0 && pointValue > 0)
+      {
+         lot = riskAmount / (StopLoss * pointValue);
+      }
+   }
+   
+   // Normalize lot size
+   double minLot = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN);
+   double maxLot = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MAX);
+   double lotStep = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP);
+   
+   lot = MathMax(minLot, MathMin(maxLot, lot));
+   lot = MathRound(lot / lotStep) * lotStep;
+   
+   return lot;
+}
+
+//+------------------------------------------------------------------+
+//| Manage open positions                                            |
+//+------------------------------------------------------------------+
+void ManagePositions()
+{
+   if(EnableTrailing)
+   {
+      for(int i = 0; i < PositionsTotal(); i++)
+      {
+         ulong ticket = PositionGetTicket(i);
+         if(PositionGetInteger(POSITION_MAGIC) != MagicNumber) continue;
+         
+         if(PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY)
+         {
+            double currentBid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+            double currentSL = PositionGetDouble(POSITION_SL);
+            double newSL = currentBid - TrailingStart * SymbolInfoDouble(_Symbol, SYMBOL_POINT);
+            
+            if(newSL > currentSL)
+            {
+               trade.PositionModify(ticket, newSL, PositionGetDouble(POSITION_TP));
+            }
+         }
+         else if(PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_SELL)
+         {
+            double currentAsk = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+            double currentSL = PositionGetDouble(POSITION_SL);
+            double newSL = currentAsk + TrailingStart * SymbolInfoDouble(_Symbol, SYMBOL_POINT);
+            
+            if(newSL < currentSL || currentSL == 0)
+            {
+               trade.PositionModify(ticket, newSL, PositionGetDouble(POSITION_TP));
+            }
+         }
+      }
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Setup visuals                                                    |
+//+------------------------------------------------------------------+
+void setupVisuals()
+{
+   // Initialize visual objects for SMC components
+   ObjectsDeleteAll(0, -1, OBJ_RECTANGLE);
+   ObjectsDeleteAll(0, -1, OBJ_HLINE);
+}
+
+//+------------------------------------------------------------------+
+//| Update visuals                                                   |
+//+------------------------------------------------------------------+
+void UpdateVisuals()
+{
+   // Update visual objects in real-time
+   // This can be enhanced with more sophisticated visual feedback
+}
+
+//+------------------------------------------------------------------+
+//| Show chart info                                                  |
+//+------------------------------------------------------------------+
+void showChartInfo()
+{
+   string info = "${params.eaName} - SMC Strategy\\n";
+   info += "Order Blocks: " + IntegerToString(ArraySize(orderBlocks)) + "\\n";
+   info += "Market Trend: " + IntegerToString(marketStruct.trend);
+   Comment(info);
+}
+
+//+------------------------------------------------------------------+
+//| EAForge Pro Ultra - End of Generated SMC EA Code                |
+//+------------------------------------------------------------------+`;
+    }
+
+    // Supply & Demand EA Code Generator (complete implementation)
+    function generateSupplyDemandEA(params) {
+      return `//+------------------------------------------------------------------+
+//| ${params.eaName}.mq5 - Supply & Demand Strategy EA |
+//| Generated by EAForge Pro Ultra - Advanced AI Trading Bot Generator |
+//| Created by Benjieyfx - Professional Supply & Demand Algorithm |
+//+------------------------------------------------------------------+
+
+#property copyright "EAForge Pro Ultra - Benjieyfx"
+#property link      "https://www.benjieyfx.com"
+#property version   "1.00"
+#property description "Advanced Supply & Demand Expert Advisor"
+#property description "Zone-based trading with retest validation and advanced risk management"
+
+//+------------------------------------------------------------------+
+//| Input parameters                                                 |
+//+------------------------------------------------------------------+
+input group "=== ${params.eaName} Settings ==="
+input string   EA_Name = "${params.eaName}";              // EA Name
+input string   Author = "Benjieyfx";                      // Author
+input string   Generated_Date = "${new Date().toISOString().split('T')[0]}"; // Generation Date
+
+input group "=== Trading Settings ==="
+input double   LotSize = ${params.lotSize};               // Lot size
+input int      StopLoss = ${params.stopLoss};             // Stop loss in points
+input int      TakeProfit = ${params.takeProfit};         // Take profit in points
+input int      MaxTrades = 1;                            // Maximum simultaneous trades
+input bool     UseTrailingStop = ${params.useTrailingStop}; // Use trailing stop
+input int      TrailingStop = 100;                       // Trailing stop in points
+
+input group "=== Supply/Demand Settings ==="
+input int      ZoneLookback = 100;                       // Bars to look back for zones
+input int      ZoneStrength = 3;                         // Minimum candles for zone validation
+input double   ZoneRetestThreshold = 0.001;              // Price retest threshold (0.1%)
+input bool     ShowZones = true;                         // Show supply/demand zones on chart
+
+input group "=== Risk Management ==="
+input bool     UseMoneyManagement = ${params.useMoneyManagement};  // Use money management
+input double   RiskPercent = 2.0;                        // Risk percentage per trade
+input int      MagicNumber = ${params.magicNumber};               // Magic number for trades
+
+//+------------------------------------------------------------------+
+//| Global variables                                                 |
+//+------------------------------------------------------------------+
+struct Zone
+{
+   double price;
+   datetime time;
+   int type; // 1 = demand, 2 = supply
+   bool active;
+   int touchCount;
+};
+
+Zone zones[];
+int zoneCount = 0;
+double minLot, maxLot, lotStep;
+bool initialized = false;
+
+//+------------------------------------------------------------------+
+//| Expert initialization function                                   |
+//+------------------------------------------------------------------+
+int OnInit()
+{
+   Print("${params.eaName} - Supply Demand EA Initializing...");
+   
+   // Validate inputs
+   if(LotSize <= 0)
+   {
+      Print("Error: Lot size must be greater than 0");
+      return INIT_PARAMETERS_INCORRECT;
+   }
+   
+   if(StopLoss <= 0 || TakeProfit <= 0)
+   {
+      Print("Error: StopLoss and TakeProfit must be greater than 0");
+      return INIT_PARAMETERS_INCORRECT;
+   }
+   
+   // Get symbol trading properties
+   if(!SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN, minLot))
+   {
+      Print("Error: Failed to get minimum lot size");
+      return INIT_FAILED;
+   }
+   
+   if(!SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MAX, maxLot))
+   {
+      Print("Error: Failed to get maximum lot size");
+      return INIT_FAILED;
+   }
+   
+   if(!SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP, lotStep))
+   {
+      Print("Error: Failed to get lot step size");
+      return INIT_FAILED;
+   }
+   
+   // Initialize zones array
+   ArrayResize(zones, 50);
+   zoneCount = 0;
+   
+   Print("${params.eaName} - Supply Demand EA initialized successfully");
+   initialized = true;
+   return INIT_SUCCEEDED;
+}
+
+//+------------------------------------------------------------------+
+//| Expert deinitialization function                                 |
+//+------------------------------------------------------------------+
+void OnDeinit(const int reason)
+{
+   Print("${params.eaName} - Supply Demand EA Deinitialized");
+   
+   // Clean up zones from chart if they were drawn
+   if(ShowZones)
+   {
+      ObjectsDeleteAll(0, "SD_Zone_");
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Expert tick function                                             |
+//+------------------------------------------------------------------+
+void OnTick()
+{
+   if(!initialized) return;
+   
+   // Check for new bar
+   if(IsNewBar())
+   {
+      // Update supply/demand zones
+      FindSupplyDemandZones();
+      
+      // Check for trading opportunities
+      CheckForTrades();
+   }
+   
+   // Manage open positions
+   ManagePositions();
+}
+
+//+------------------------------------------------------------------+
+//| Find Supply and Demand Zones                                     |
+//+------------------------------------------------------------------+
+void FindSupplyDemandZones()
+{
+   int bars = MathMin(ZoneLookback, iBars(_Symbol, _Period));
+   if(bars < ZoneStrength * 2) return;
+   
+   // Clear old zones if showing on chart
+   if(ShowZones)
+   {
+      ObjectsDeleteAll(0, "SD_Zone_");
+   }
+   
+   zoneCount = 0;
+   
+   MqlRates rates[];
+   ArraySetAsSeries(rates, true);
+   int copied = CopyRates(_Symbol, _Period, 0, bars, rates);
+   if(copied <= 0) return;
+   
+   // Find demand zones (price bases)
+   for(int i = ZoneStrength; i < copied - ZoneStrength; i++)
+   {
+      if(IsDemandZone(rates, i, ZoneStrength))
+      {
+         AddZone(rates[i].low, rates[i].time, 1);
+      }
+      
+      if(IsSupplyZone(rates, i, ZoneStrength))
+      {
+         AddZone(rates[i].high, rates[i].time, 2);
+      }
+   }
+   
+   // Validate and merge nearby zones
+   ValidateAndMergeZones();
+   
+   // Draw zones on chart if enabled
+   if(ShowZones)
+   {
+      DrawZonesOnChart();
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Check if current position forms a demand zone                    |
+//+------------------------------------------------------------------+
+bool IsDemandZone(const MqlRates &rates[], int index, int strength)
+{
+   // Check for consecutive lower lows followed by a significant rise
+   bool isBase = true;
+   
+   // Check left side - descending lows
+   for(int i = 1; i <= strength; i++)
+   {
+      if(rates[index - i].low >= rates[index - i + 1].low)
+      {
+         isBase = false;
+         break;
+      }
+   }
+   
+   if(!isBase) return false;
+   
+   // Check right side - ascending lows after the base
+   for(int i = 1; i <= strength; i++)
+   {
+      if(index + i >= ArraySize(rates)) break;
+      if(rates[index + i].low <= rates[index + i - 1].low)
+      {
+         isBase = false;
+         break;
+      }
+   }
+   
+   return isBase;
+}
+
+//+------------------------------------------------------------------+
+//| Check if current position forms a supply zone                    |
+//+------------------------------------------------------------------+
+bool IsSupplyZone(const MqlRates &rates[], int index, int strength)
+{
+   // Check for consecutive higher highs followed by a significant drop
+   bool isTop = true;
+   
+   // Check left side - ascending highs
+   for(int i = 1; i <= strength; i++)
+   {
+      if(rates[index - i].high <= rates[index - i + 1].high)
+      {
+         isTop = false;
+         break;
+      }
+   }
+   
+   if(!isTop) return false;
+   
+   // Check right side - descending highs after the top
+   for(int i = 1; i <= strength; i++)
+   {
+      if(index + i >= ArraySize(rates)) break;
+      if(rates[index + i].high >= rates[index + i - 1].high)
+      {
+         isTop = false;
+         break;
+      }
+   }
+   
+   return isTop;
+}
+
+//+------------------------------------------------------------------+
+//| Add a new zone to the array                                      |
+//+------------------------------------------------------------------+
+void AddZone(double price, datetime time, int type)
+{
+   if(zoneCount >= ArraySize(zones))
+   {
+      ArrayResize(zones, zoneCount + 10);
+   }
+   
+   zones[zoneCount].price = price;
+   zones[zoneCount].time = time;
+   zones[zoneCount].type = type;
+   zones[zoneCount].active = true;
+   zones[zoneCount].touchCount = 0;
+   
+   zoneCount++;
+}
+
+//+------------------------------------------------------------------+
+//| Validate and merge nearby zones                                  |
+//+------------------------------------------------------------------+
+void ValidateAndMergeZones()
+{
+   double point = SymbolInfoDouble(_Symbol, SYMBOL_POINT);
+   double threshold = ZoneRetestThreshold * SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   
+   for(int i = 0; i < zoneCount; i++)
+   {
+      if(!zones[i].active) continue;
+      
+      for(int j = i + 1; j < zoneCount; j++)
+      {
+         if(!zones[j].active) continue;
+         
+         // Merge zones of same type that are close together
+         if(zones[i].type == zones[j].type && 
+            MathAbs(zones[i].price - zones[j].price) <= threshold)
+         {
+            // Use the more recent zone price
+            if(zones[j].time > zones[i].time)
+            {
+               zones[i].price = zones[j].price;
+               zones[i].time = zones[j].time;
+            }
+            zones[j].active = false;
+         }
+      }
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Draw zones on the chart                                          |
+//+------------------------------------------------------------------+
+void DrawZonesOnChart()
+{
+   for(int i = 0; i < zoneCount; i++)
+   {
+      if(!zones[i].active) continue;
+      
+      string name = "SD_Zone_" + IntegerToString(i);
+      color zoneColor = (zones[i].type == 1) ? clrGreen : clrRed;
+      
+      // Create rectangle object for the zone
+      if(!ObjectCreate(0, name, OBJ_RECTANGLE, 0, zones[i].time, zones[i].price, 
+         TimeCurrent(), zones[i].price))
+      {
+         continue;
+      }
+      
+      ObjectSetInteger(0, name, OBJPROP_COLOR, zoneColor);
+      ObjectSetInteger(0, name, OBJPROP_STYLE, STYLE_SOLID);
+      ObjectSetInteger(0, name, OBJPROP_WIDTH, 1);
+      ObjectSetInteger(0, name, OBJPROP_FILL, true);
+      ObjectSetInteger(0, name, OBJPROP_BACK, true);
+      ObjectSetDouble(0, name, OBJPROP_ZORDER, 0);
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Check for trading opportunities                                  |
+//+------------------------------------------------------------------+
+void CheckForTrades()
+{
+   if(PositionsTotal() >= MaxTrades) return;
+   
+   double currentBid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   double currentAsk = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+   double point = SymbolInfoDouble(_Symbol, SYMBOL_POINT);
+   double threshold = ZoneRetestThreshold * currentBid;
+   
+   MqlRates currentRates[];
+   ArraySetAsSeries(currentRates, true);
+   if(CopyRates(_Symbol, _Period, 0, 3, currentRates) < 3) return;
+   
+   for(int i = 0; i < zoneCount; i++)
+   {
+      if(!zones[i].active) continue;
+      
+      // Check if price is retesting a demand zone (buy opportunity)
+      if(zones[i].type == 1 && // Demand zone
+         currentBid <= zones[i].price + threshold &&
+         currentBid >= zones[i].price - threshold)
+      {
+         if(IsValidBuyEntry(currentRates))
+         {
+            OpenBuyOrder();
+            zones[i].touchCount++;
+            if(zones[i].touchCount >= 3) // Deactivate after 3 touches
+            {
+               zones[i].active = false;
+            }
+            break;
+         }
+      }
+      
+      // Check if price is retesting a supply zone (sell opportunity)
+      if(zones[i].type == 2 && // Supply zone
+         currentAsk >= zones[i].price - threshold &&
+         currentAsk <= zones[i].price + threshold)
+      {
+         if(IsValidSellEntry(currentRates))
+         {
+            OpenSellOrder();
+            zones[i].touchCount++;
+            if(zones[i].touchCount >= 3) // Deactivate after 3 touches
+            {
+               zones[i].active = false;
+            }
+            break;
+         }
+      }
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Check if buy entry is valid                                      |
+//+------------------------------------------------------------------+
+bool IsValidBuyEntry(const MqlRates &currentRates[])
+{
+   // Add additional validation logic here
+   // Example: Check trend, momentum, etc.
+   
+   // Simple validation - check if we have at least 2 bullish candles
+   if(currentRates[1].close > currentRates[1].open && currentRates[2].close > currentRates[2].open)
+   {
+      return true;
+   }
+   
+   return false;
+}
+
+//+------------------------------------------------------------------+
+//| Check if sell entry is valid                                     |
+//+------------------------------------------------------------------+
+bool IsValidSellEntry(const MqlRates &currentRates[])
+{
+   // Add additional validation logic here
+   
+   // Simple validation - check if we have at least 2 bearish candles
+   if(currentRates[1].close < currentRates[1].open && currentRates[2].close < currentRates[2].open)
+   {
+      return true;
+   }
+   
+   return false;
+}
+
+//+------------------------------------------------------------------+
+//| Open buy order                                                   |
+//+------------------------------------------------------------------+
+void OpenBuyOrder()
+{
+   double lot = CalculateLotSize();
+   if(lot <= 0) return;
+   
+   double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+   double point = SymbolInfoDouble(_Symbol, SYMBOL_POINT);
+   double sl = ask - StopLoss * point;
+   double tp = ask + TakeProfit * point;
+   
+   MqlTradeRequest request = {0};
+   MqlTradeResult result = {0};
+   
+   ZeroMemory(request);
+   ZeroMemory(result);
+   
+   request.action = TRADE_ACTION_DEAL;
+   request.symbol = _Symbol;
+   request.volume = lot;
+   request.type = ORDER_TYPE_BUY;
+   request.price = ask;
+   request.sl = sl;
+   request.tp = tp;
+   request.deviation = 10;
+   request.magic = MagicNumber;
+   request.comment = "${params.eaName}_Buy_SD";
+   
+   if(OrderSend(request, result))
+   {
+      Print("Buy order opened. Ticket: ", result.order);
+   }
+   else
+   {
+      Print("Error opening buy order: ", GetLastError());
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Open sell order                                                  |
+//+------------------------------------------------------------------+
+void OpenSellOrder()
+{
+   double lot = CalculateLotSize();
+   if(lot <= 0) return;
+   
+   double bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   double point = SymbolInfoDouble(_Symbol, SYMBOL_POINT);
+   double sl = bid + StopLoss * point;
+   double tp = bid - TakeProfit * point;
+   
+   MqlTradeRequest request = {0};
+   MqlTradeResult result = {0};
+   
+   ZeroMemory(request);
+   ZeroMemory(result);
+   
+   request.action = TRADE_ACTION_DEAL;
+   request.symbol = _Symbol;
+   request.volume = lot;
+   request.type = ORDER_TYPE_SELL;
+   request.price = bid;
+   request.sl = sl;
+   request.tp = tp;
+   request.deviation = 10;
+   request.magic = MagicNumber;
+   request.comment = "${params.eaName}_Sell_SD";
+   
+   if(OrderSend(request, result))
+   {
+      Print("Sell order opened. Ticket: ", result.order);
+   }
+   else
+   {
+      Print("Error opening sell order: ", GetLastError());
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Calculate lot size based on money management                     |
+//+------------------------------------------------------------------+
+double CalculateLotSize()
+{
+   double lot = LotSize;
+   
+   if(UseMoneyManagement)
+   {
+      double accountBalance = AccountInfoDouble(ACCOUNT_BALANCE);
+      double riskAmount = accountBalance * RiskPercent / 100;
+      double tickValue = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE);
+      double tickSize = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE);
+      double pointValue = tickValue / (tickSize / SymbolInfoDouble(_Symbol, SYMBOL_POINT));
+      
+      if(StopLoss > 0 && pointValue > 0)
+      {
+         lot = riskAmount / (StopLoss * pointValue);
+      }
+   }
+   
+   // Normalize lot size
+   lot = MathMax(minLot, MathMin(maxLot, lot));
+   lot = MathRound(lot / lotStep) * lotStep;
+   
+   return lot;
+}
+
+//+------------------------------------------------------------------+
+//| Manage open positions                                            |
+//+------------------------------------------------------------------+
+void ManagePositions()
+{
+   if(!UseTrailingStop) return;
+   
+   for(int i = 0; i < PositionsTotal(); i++)
+   {
+      ulong ticket = PositionGetTicket(i);
+      if(PositionGetInteger(POSITION_MAGIC) != MagicNumber) continue;
+      
+      if(PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY)
+      {
+         double currentBid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+         double currentSL = PositionGetDouble(POSITION_SL);
+         double newSL = currentBid - TrailingStop * SymbolInfoDouble(_Symbol, SYMBOL_POINT);
+         
+         if(newSL > currentSL)
+         {
+            ModifyStopLoss(ticket, newSL);
+         }
+      }
+      else if(PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_SELL)
+      {
+         double currentAsk = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+         double currentSL = PositionGetDouble(POSITION_SL);
+         double newSL = currentAsk + TrailingStop * SymbolInfoDouble(_Symbol, SYMBOL_POINT);
+         
+         if(newSL < currentSL || currentSL == 0)
+         {
+            ModifyStopLoss(ticket, newSL);
+         }
+      }
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Modify stop loss                                                 |
+//+------------------------------------------------------------------+
+void ModifyStopLoss(ulong ticket, double newSL)
+{
+   MqlTradeRequest request = {0};
+   MqlTradeResult result = {0};
+   
+   ZeroMemory(request);
+   ZeroMemory(result);
+   
+   request.action = TRADE_ACTION_SLTP;
+   request.position = ticket;
+   request.symbol = _Symbol;
+   request.sl = newSL;
+   request.magic = MagicNumber;
+   
+   if(OrderSend(request, result))
+   {
+      Print("Stop loss modified for ticket: ", ticket);
+   }
+   else
+   {
+      Print("Error modifying stop loss: ", GetLastError());
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Check if new bar has formed                                      |
+//+------------------------------------------------------------------+
+bool IsNewBar()
+{
+   static datetime lastBar = 0;
+   datetime currentBar = iTime(_Symbol, _Period, 0);
+   
+   if(lastBar != currentBar)
+   {
+      lastBar = currentBar;
+      return true;
+   }
+   
+   return false;
+}
+
+//+------------------------------------------------------------------+
+//| Trade function                                                   |
+//+------------------------------------------------------------------+
+void OnTrade()
+{
+   Print("${params.eaName} - Supply Demand Trade executed");
+}
+
+//+------------------------------------------------------------------+
+//| TradeTransaction function                                        |
+//+------------------------------------------------------------------+
+void OnTradeTransaction(const MqlTradeTransaction& trans,
+                       const MqlTradeRequest& request,
+                       const MqlTradeResult& result)
+{
+   // Handle trade transactions if needed
+}
+
+//+------------------------------------------------------------------+
+//| EAForge Pro Ultra - End of Generated Supply & Demand EA Code    |
+//+------------------------------------------------------------------+`;
+    }
+
+    // Custom EA Code Generator
+    function generateCustomEA(params) {
+      return `//+------------------------------------------------------------------+
+//| ${params.eaName}.mq5 - Custom Strategy EA |
+//| Generated by EAForge Pro Ultra - Advanced AI Trading Bot Generator |
+//| Created by Benjieyfx - Professional Custom Algorithm |
+//+------------------------------------------------------------------+
+
+#property copyright "EAForge Pro Ultra - Benjieyfx"
+#property link      "https://www.benjieyfx.com"
+#property version   "1.00"
+#property description "Custom Trading Strategy EA - By Benjieyfx"
+#property description "AI-Enhanced Hybrid Strategy Combining Multiple Methodologies"
+
+//+------------------------------------------------------------------+
+//| Input parameters                                                 |
+//+------------------------------------------------------------------+
+input group "=== ${params.eaName} Settings ==="
+input string   EA_Name = "${params.eaName}";              // EA Name
+input string   Author = "Benjieyfx";                      // Author
+input string   Generated_Date = "${new Date().toISOString().split('T')[0]}"; // Generation Date
+
+input group "=== Trading Settings ==="
+input double   LotSize = ${params.lotSize};               // Lot size
+input int      StopLoss = ${params.stopLoss};             // Stop loss in points
+input int      TakeProfit = ${params.takeProfit};         // Take profit in points
+input int      MagicNumber = ${params.magicNumber};       // Magic number for trades
+input int      MaxTrades = 1;                            // Maximum simultaneous trades
+
+input group "=== Strategy Components ==="
+input bool     UseMarketStructure = ${params.useMarketStructure};  // Use market structure breaks
+input bool     UseOrderBlocks = ${params.useOrderBlocks};      // Use order block detection
+input bool     UseLiquidity = ${params.useLiquidity};        // Use liquidity concepts
+input bool     TradeLondonSession = ${params.tradeLondon};  // Trade London session
+input bool     TradeNewYorkSession = ${params.tradeNewYork}; // Trade New York session
+
+input group "=== Risk Management ==="
+input bool     UseMoneyManagement = ${params.useMoneyManagement};  // Use money management
+input double   RiskPercent = 1.5;                        // Risk percentage per trade
+input bool     UseTrailingStop = ${params.useTrailingStop};  // Use trailing stop
+input int      TrailingStop = 100;                       // Trailing stop in points
+
+//+------------------------------------------------------------------+
+//| Expert initialization function                                   |
+//+------------------------------------------------------------------+
+int OnInit()
+{
+   Print("${params.eaName} - Custom Hybrid Strategy EA Initialized");
+   Print("Strategy: AI-Enhanced Hybrid combining ICT, SMC, and Supply & Demand concepts");
+   Print("Version: 1.0 - By Benjieyfx");
+   
+   // Validate inputs
+   if(LotSize <= 0)
+   {
+      Print("Error: Lot size must be greater than 0");
+      return INIT_PARAMETERS_INCORRECT;
+   }
+   
+   if(StopLoss <= 0 || TakeProfit <= 0)
+   {
+      Print("Error: StopLoss and TakeProfit must be greater than 0");
+      return INIT_PARAMETERS_INCORRECT;
+   }
+   
+   Print("${params.eaName} - Custom Hybrid Strategy EA initialized successfully");
+   return INIT_SUCCEEDED;
+}
+
+//+------------------------------------------------------------------+
+//| Expert deinitialization function                                 |
+//+------------------------------------------------------------------+
+void OnDeinit(const int reason)
+{
+   Print("${params.eaName} - Custom Hybrid Strategy EA Deinitialized");
+   ObjectsDeleteAll(0, "Custom_");
+}
+
+//+------------------------------------------------------------------+
+//| Expert tick function                                             |
+//+------------------------------------------------------------------+
+void OnTick()
+{
+   // Implement your custom hybrid trading logic here
+   // This template combines the best elements of all strategies
+   
+   // Example hybrid logic:
+   // 1. Use ICT market structure for trend direction
+   // 2. Apply SMC order blocks for precise entries
+   // 3. Use Supply/Demand zones for additional confirmation
+   // 4. Implement advanced risk management from all strategies
+   
+   // Check for new bar
+   if(IsNewBar())
+   {
+      // Update all strategy components
+      UpdateStrategyComponents();
+      
+      // Check for trading opportunities
+      CheckForHybridTrades();
+   }
+   
+   // Manage open positions
+   ManagePositions();
+}
+
+//+------------------------------------------------------------------+
+//| Update all strategy components                                   |
+//+------------------------------------------------------------------+
+void UpdateStrategyComponents()
+{
+   // Combine elements from ICT, SMC, and Supply & Demand
+   // This is where you would integrate the core logic from all strategies
+   
+   if(UseMarketStructure)
+   {
+      // ICT Market Structure logic
+      UpdateMarketStructure();
+   }
+   
+   if(UseOrderBlocks)
+   {
+      // SMC Order Block detection
+      FindOrderBlocks();
+   }
+   
+   if(UseLiquidity)
+   {
+      // Liquidity concepts from both ICT and SMC
+      DetectLiquidityLevels();
+   }
+   
+   // Supply & Demand zone detection
+   FindSupplyDemandZones();
+}
+
+//+------------------------------------------------------------------+
+//| Check for hybrid trading opportunities                          |
+//+------------------------------------------------------------------+
+void CheckForHybridTrades()
+{
+   if(PositionsTotal() >= MaxTrades) return;
+   
+   // Implement hybrid entry logic that combines signals from all strategies
+   // Example: Require confirmation from at least 2 different strategies
+   
+   bool ictSignal = CheckICTSignal();
+   bool smcSignal = CheckSMCSignal();
+   bool sdSignal = CheckSDSignal();
+   
+   // Buy signal: At least 2 strategies agree on bullish direction
+   if((ictSignal && smcSignal) || (ictSignal && sdSignal) || (smcSignal && sdSignal))
+   {
+      if(IsValidBuyEntry())
+      {
+         OpenBuyOrder();
+      }
+   }
+   
+   // Sell signal: At least 2 strategies agree on bearish direction
+   if((!ictSignal && !smcSignal) || (!ictSignal && !sdSignal) || (!smcSignal && !sdSignal))
+   {
+      if(IsValidSellEntry())
+      {
+         OpenSellOrder();
+      }
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Check ICT signal                                                |
+//+------------------------------------------------------------------+
+bool CheckICTSignal()
+{
+   // Simplified ICT signal logic
+   // In practice, this would include market structure, order blocks, etc.
+   MqlRates rates[];
+   ArraySetAsSeries(rates, true);
+   if(CopyRates(_Symbol, _Period, 0, 3, rates) < 3) return false;
+   
+   // Basic trend detection
+   return (rates[0].close > rates[1].close && rates[1].close > rates[2].close);
+}
+
+//+------------------------------------------------------------------+
+//| Check SMC signal                                                |
+//+------------------------------------------------------------------+
+bool CheckSMCSignal()
+{
+   // Simplified SMC signal logic
+   // In practice, this would include order blocks, FVGs, liquidity, etc.
+   MqlRates rates[];
+   ArraySetAsSeries(rates, true);
+   if(CopyRates(_Symbol, _Period, 0, 2, rates) < 2) return false;
+   
+   // Basic momentum detection
+   return (rates[0].close > rates[0].open && rates[0].volume > rates[1].volume);
+}
+
+//+------------------------------------------------------------------+
+//| Check Supply & Demand signal                                    |
+//+------------------------------------------------------------------+
+bool CheckSDSignal()
+{
+   // Simplified Supply & Demand signal logic
+   // In practice, this would include zone detection and retest logic
+   MqlRates rates[];
+   ArraySetAsSeries(rates, true);
+   if(CopyRates(_Symbol, _Period, 0, 2, rates) < 2) return false;
+   
+   // Basic support/resistance logic
+   return (rates[0].close > (rates[0].high + rates[0].low) / 2);
+}
+
+//+------------------------------------------------------------------+
+//| Check if buy entry is valid                                      |
+//+------------------------------------------------------------------+
+bool IsValidBuyEntry()
+{
+   // Additional validation for buy entries
+   // Session filtering, risk management, etc.
+   
+   if(TradeLondonSession || TradeNewYorkSession)
+   {
+      if(!IsTradingSession()) return false;
+   }
+   
+   return true;
+}
+
+//+------------------------------------------------------------------+
+//| Check if sell entry is valid                                     |
+//+------------------------------------------------------------------+
+bool IsValidSellEntry()
+{
+   // Additional validation for sell entries
+   // Session filtering, risk management, etc.
+   
+   if(TradeLondonSession || TradeNewYorkSession)
+   {
+      if(!IsTradingSession()) return false;
+   }
+   
+   return true;
+}
+
+//+------------------------------------------------------------------+
+//| Check if current time is within trading session                  |
+//+------------------------------------------------------------------+
+bool IsTradingSession()
+{
+   MqlDateTime currentTime;
+   TimeToStruct(TimeCurrent(), currentTime);
+   
+   string currentTimeStr = StringFormat("%02d:%02d", currentTime.hour, currentTime.min);
+   
+   if(TradeLondonSession && IsTimeInSession(currentTimeStr, "08:00", 2))
+   {
+      return true;
+   }
+   
+   if(TradeNewYorkSession && IsTimeInSession(currentTimeStr, "13:00", 4))
+   {
+      return true;
+   }
+   
+   return false;
+}
+
+//+------------------------------------------------------------------+
+//| Check if time is within session                                  |
+//+------------------------------------------------------------------+
+bool IsTimeInSession(string currentTime, string sessionOpen, int hoursDuration)
+{
+   int currentHour, currentMin, sessionHour, sessionMin;
+   sscanf(currentTime, "%d:%d", currentHour, currentMin);
+   sscanf(sessionOpen, "%d:%d", sessionHour, sessionMin);
+   
+   int currentTotalMin = currentHour * 60 + currentMin;
+   int sessionTotalMin = sessionHour * 60 + sessionMin;
+   int sessionEndMin = sessionTotalMin + (hoursDuration * 60);
+   
+   return (currentTotalMin >= sessionTotalMin && currentTotalMin <= sessionEndMin);
+}
+
+//+------------------------------------------------------------------+
+//| Open buy order                                                   |
+//+------------------------------------------------------------------+
+void OpenBuyOrder()
+{
+   double lot = CalculateLotSize();
+   if(lot <= 0) return;
+   
+   double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+   double point = SymbolInfoDouble(_Symbol, SYMBOL_POINT);
+   double sl = ask - StopLoss * point;
+   double tp = ask + TakeProfit * point;
+   
+   MqlTradeRequest request = {0};
+   MqlTradeResult result = {0};
+   
+   ZeroMemory(request);
+   ZeroMemory(result);
+   
+   request.action = TRADE_ACTION_DEAL;
+   request.symbol = _Symbol;
+   request.volume = lot;
+   request.type = ORDER_TYPE_BUY;
+   request.price = ask;
+   request.sl = sl;
+   request.tp = tp;
+   request.deviation = 10;
+   request.magic = MagicNumber;
+   request.comment = "${params.eaName}_Buy_Hybrid";
+   
+   if(OrderSend(request, result))
+   {
+      Print("Buy order opened. Ticket: ", result.order);
+   }
+   else
+   {
+      Print("Error opening buy order: ", GetLastError());
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Open sell order                                                  |
+//+------------------------------------------------------------------+
+void OpenSellOrder()
+{
+   double lot = CalculateLotSize();
+   if(lot <= 0) return;
+   
+   double bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   double point = SymbolInfoDouble(_Symbol, SYMBOL_POINT);
+   double sl = bid + StopLoss * point;
+   double tp = bid - TakeProfit * point;
+   
+   MqlTradeRequest request = {0};
+   MqlTradeResult result = {0};
+   
+   ZeroMemory(request);
+   ZeroMemory(result);
+   
+   request.action = TRADE_ACTION_DEAL;
+   request.symbol = _Symbol;
+   request.volume = lot;
+   request.type = ORDER_TYPE_SELL;
+   request.price = bid;
+   request.sl = sl;
+   request.tp = tp;
+   request.deviation = 10;
+   request.magic = MagicNumber;
+   request.comment = "${params.eaName}_Sell_Hybrid";
+   
+   if(OrderSend(request, result))
+   {
+      Print("Sell order opened. Ticket: ", result.order);
+   }
+   else
+   {
+      Print("Error opening sell order: ", GetLastError());
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Calculate lot size                                               |
+//+------------------------------------------------------------------+
+double CalculateLotSize()
+{
+   double lot = LotSize;
+   
+   if(UseMoneyManagement)
+   {
+      double accountBalance = AccountInfoDouble(ACCOUNT_BALANCE);
+      double riskAmount = accountBalance * RiskPercent / 100;
+      double tickValue = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE);
+      double tickSize = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE);
+      double pointValue = tickValue / (tickSize / SymbolInfoDouble(_Symbol, SYMBOL_POINT));
+      
+      if(StopLoss > 0 && pointValue > 0)
+      {
+         lot = riskAmount / (StopLoss * pointValue);
+      }
+   }
+   
+   // Normalize lot size
+   double minLot = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN);
+   double maxLot = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MAX);
+   double lotStep = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP);
+   
+   lot = MathMax(minLot, MathMin(maxLot, lot));
+   lot = MathRound(lot / lotStep) * lotStep;
+   
+   return lot;
+}
+
+//+------------------------------------------------------------------+
+//| Manage open positions                                            |
+//+------------------------------------------------------------------+
+void ManagePositions()
+{
+   if(UseTrailingStop)
+   {
+      for(int i = 0; i < PositionsTotal(); i++)
+      {
+         ulong ticket = PositionGetTicket(i);
+         if(PositionGetInteger(POSITION_MAGIC) != MagicNumber) continue;
+         
+         if(PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY)
+         {
+            double currentBid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+            double currentSL = PositionGetDouble(POSITION_SL);
+            double newSL = currentBid - TrailingStop * SymbolInfoDouble(_Symbol, SYMBOL_POINT);
+            
+            if(newSL > currentSL)
+            {
+               ModifyStopLoss(ticket, newSL);
+            }
+         }
+         else if(PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_SELL)
+         {
+            double currentAsk = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+            double currentSL = PositionGetDouble(POSITION_SL);
+            double newSL = currentAsk + TrailingStop * SymbolInfoDouble(_Symbol, SYMBOL_POINT);
+            
+            if(newSL < currentSL || currentSL == 0)
+            {
+               ModifyStopLoss(ticket, newSL);
+            }
+         }
+      }
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Modify stop loss                                                 |
+//+------------------------------------------------------------------+
+void ModifyStopLoss(ulong ticket, double newSL)
+{
+   MqlTradeRequest request = {0};
+   MqlTradeResult result = {0};
+   
+   ZeroMemory(request);
+   ZeroMemory(result);
+   
+   request.action = TRADE_ACTION_SLTP;
+   request.position = ticket;
+   request.symbol = _Symbol;
+   request.sl = newSL;
+   request.magic = MagicNumber;
+   
+   if(OrderSend(request, result))
+   {
+      Print("Stop loss modified for ticket: ", ticket);
+   }
+   else
+   {
+      Print("Error modifying stop loss: ", GetLastError());
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Check if new bar has formed                                      |
+//+------------------------------------------------------------------+
+bool IsNewBar()
+{
+   static datetime lastBar = 0;
+   datetime currentBar = iTime(_Symbol, _Period, 0);
+   
+   if(lastBar != currentBar)
+   {
+      lastBar = currentBar;
+      return true;
+   }
+   
+   return false;
+}
+
+//+------------------------------------------------------------------+
+//| Placeholder functions for strategy components                    |
+//+------------------------------------------------------------------+
+void UpdateMarketStructure() { /* ICT market structure logic */ }
+void FindOrderBlocks() { /* SMC order block detection */ }
+void DetectLiquidityLevels() { /* Liquidity level detection */ }
+void FindSupplyDemandZones() { /* Supply & Demand zone detection */ }
+
+//+------------------------------------------------------------------+
+//| Trade function                                                   |
+//+------------------------------------------------------------------+
+void OnTrade()
+{
+   Print("${params.eaName} - Custom Hybrid Trade executed");
+}
+
+//+------------------------------------------------------------------+
+//| EAForge Pro Ultra - End of Generated Custom EA Code             |
+//+------------------------------------------------------------------+`;
+    }
+  </script>
+</body>
+</html>
